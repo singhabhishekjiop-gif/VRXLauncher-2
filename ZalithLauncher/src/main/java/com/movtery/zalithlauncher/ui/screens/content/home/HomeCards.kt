@@ -24,7 +24,22 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import android.content.Context
+import android.media.MediaPlayer
+import android.os.Environment
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import java.io.File
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -178,6 +193,100 @@ object HomeCards {
                         }
                     }
                 }
+
+                VrxMusicControl()
             }
         }
+
+@Composable
+private fun VrxMusicControl() {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val preferences = remember(context) {
+        context.getSharedPreferences("vrx_music_preferences", Context.MODE_PRIVATE)
+    }
+    var musicEnabled by remember {
+        mutableStateOf(preferences.getBoolean("music_enabled", true))
+    }
+    var trackIndex by remember { mutableIntStateOf(0) }
+    var appInForeground by remember {
+        mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))
+    }
+
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START -> appInForeground = true
+                Lifecycle.Event.ON_STOP -> appInForeground = false
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    val tracks = remember {
+        val musicFolder = File(
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+            "VRXLauncher"
+        )
+        listOf(
+            File(musicFolder, "Alfaaz.mp3"),
+            File(musicFolder, "Barsaat.mp3")
+        )
+    }
+
+    DisposableEffect(musicEnabled, appInForeground, trackIndex) {
+        var player: MediaPlayer? = null
+        if (musicEnabled && appInForeground) {
+            val track = tracks[trackIndex]
+            if (track.isFile) {
+                try {
+                    player = MediaPlayer().apply {
+                        setDataSource(track.absolutePath)
+                        setOnPreparedListener { it.start() }
+                        setOnCompletionListener { trackIndex = 1 - trackIndex }
+                        prepareAsync()
+                    }
+                } catch (_: Exception) {
+                    player?.release()
+                    player = null
+                }
+            }
+        }
+        onDispose {
+            player?.setOnCompletionListener(null)
+            player?.release()
+        }
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = "VRX MUSIC",
+                style = MaterialTheme.typography.titleSmall,
+                color = Color(0xFFE9DDFF)
+            )
+            Text(
+                text = "Alfaaz • Barsaat",
+                style = MaterialTheme.typography.bodySmall,
+                color = Color(0xFFB8B2C7)
+            )
+        }
+        Text(
+            text = if (musicEnabled) "ON" else "OFF",
+            style = MaterialTheme.typography.labelMedium,
+            color = if (musicEnabled) Color(0xFFB99AFF) else Color(0xFFAAA5B5)
+        )
+        Switch(
+            checked = musicEnabled,
+            onCheckedChange = { enabled ->
+                musicEnabled = enabled
+                preferences.edit().putBoolean("music_enabled", enabled).apply()
+            }
+        )
+    }
 }
