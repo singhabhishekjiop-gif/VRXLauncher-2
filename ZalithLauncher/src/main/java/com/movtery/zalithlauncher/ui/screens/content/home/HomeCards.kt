@@ -40,9 +40,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -205,7 +202,6 @@ object HomeCards {
 @Composable
 private fun VrxMusicControl() {
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
     val preferences = remember(context) {
         context.getSharedPreferences("vrx_music_preferences", Context.MODE_PRIVATE)
     }
@@ -213,9 +209,6 @@ private fun VrxMusicControl() {
         mutableStateOf(preferences.getBoolean("music_enabled", true))
     }
     var trackIndex by remember { mutableIntStateOf(0) }
-    var appInForeground by remember {
-        mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))
-    }
     var selectedTracks by remember {
         mutableStateOf(preferences.getStringSet("music_uris", emptySet())?.toList() ?: emptyList())
     }
@@ -249,27 +242,15 @@ private fun VrxMusicControl() {
         }
     }
 
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            when (event) {
-                Lifecycle.Event.ON_START -> appInForeground = true
-                Lifecycle.Event.ON_STOP -> appInForeground = false
-                else -> Unit
-            }
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-
-    DisposableEffect(musicEnabled, appInForeground, trackIndex, selectedTracks) {
+    DisposableEffect(musicEnabled, trackIndex, selectedTracks) {
         var player: MediaPlayer? = null
-        if (musicEnabled && appInForeground && selectedTracks.isNotEmpty()) {
+        if (musicEnabled && selectedTracks.isNotEmpty()) {
             val uri = Uri.parse(selectedTracks[trackIndex % selectedTracks.size])
             try {
                 player = MediaPlayer().apply {
                     setDataSource(context, uri)
                     setOnPreparedListener { mediaPlayer ->
-                        if (musicEnabled && appInForeground) mediaPlayer.start()
+                        if (musicEnabled) mediaPlayer.start()
                     }
                     setOnCompletionListener {
                         trackIndex = (trackIndex + 1) % selectedTracks.size
