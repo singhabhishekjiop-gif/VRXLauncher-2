@@ -28,7 +28,11 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import android.content.Context
 import android.media.MediaPlayer
-import android.os.Environment
+import android.net.Uri
+import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -39,7 +43,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import java.io.File
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -214,6 +217,38 @@ private fun VrxMusicControl() {
     var appInForeground by remember {
         mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))
     }
+    var selectedTracks by remember {
+        mutableStateOf(preferences.getStringSet("music_uris", emptySet())?.toList() ?: emptyList())
+    }
+    var playbackMessage by remember {
+        mutableStateOf(if (selectedTracks.size >= 2) "Alfaaz • Barsaat ready" else "Select your Alfaaz & Barsaat audio files")
+    }
+
+    val chooseSongs = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenMultipleDocuments()
+    ) { uris ->
+        if (uris.isNotEmpty()) {
+            val audioUris = uris.take(2)
+            audioUris.forEach { uri ->
+                try {
+                    context.contentResolver.takePersistableUriPermission(
+                        uri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    )
+                } catch (_: SecurityException) {
+                    // Some document providers do not offer persistable grants.
+                }
+            }
+            selectedTracks = audioUris.map(Uri::toString)
+            preferences.edit().putStringSet("music_uris", selectedTracks.toSet()).apply()
+            trackIndex = 0
+            playbackMessage = if (selectedTracks.size >= 2) {
+                "Alfaaz • Barsaat ready"
+            } else {
+                "1 song selected"
+            }
+        }
+    }
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -227,38 +262,39 @@ private fun VrxMusicControl() {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    val tracks = remember {
-        val musicFolder = File(
-            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-            "VRXLauncher"
-        )
-        listOf(
-            File(musicFolder, "Alfaaz.mp3"),
-            File(musicFolder, "Barsaat.mp3")
-        )
-    }
-
-    DisposableEffect(musicEnabled, appInForeground, trackIndex) {
+    DisposableEffect(musicEnabled, appInForeground, trackIndex, selectedTracks) {
         var player: MediaPlayer? = null
-        if (musicEnabled && appInForeground) {
-            val track = tracks[trackIndex]
-            if (track.isFile) {
-                try {
-                    player = MediaPlayer().apply {
-                        setDataSource(track.absolutePath)
-                        setOnPreparedListener { it.start() }
-                        setOnCompletionListener { trackIndex = 1 - trackIndex }
-                        prepareAsync()
+        if (musicEnabled && appInForeground && selectedTracks.isNotEmpty()) {
+            val uri = Uri.parse(selectedTracks[trackIndex % selectedTracks.size])
+            try {
+                player = MediaPlayer().apply {
+                    setDataSource(context, uri)
+                    setOnPreparedListener { mediaPlayer ->
+                        if (musicEnabled && appInForeground) mediaPlayer.start()
                     }
-                } catch (_: Exception) {
-                    player?.release()
-                    player = null
+                    setOnCompletionListener {
+                        trackIndex = (trackIndex + 1) % selectedTracks.size
+                    }
+                    setOnErrorListener { _, _, _ ->
+                        playbackMessage = "Can't play this file — choose an MP3 audio file"
+                        true
+                    }
+                    prepareAsync()
                 }
+            } catch (_: Exception) {
+                player?.release()
+                player = null
+                playbackMessage = "Can't open selected audio — choose the files again"
             }
         }
         onDispose {
             player?.setOnCompletionListener(null)
-            player?.release()
+            player?.setOnErrorListener(null)
+            try {
+                player?.release()
+            } catch (_: Exception) {
+                // Ignore release errors during screen changes.
+            }
         }
     }
 
@@ -266,17 +302,25 @@ private fun VrxMusicControl() {
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
             Text(
                 text = "VRX MUSIC",
                 style = MaterialTheme.typography.titleSmall,
                 color = Color(0xFFE9DDFF)
             )
             Text(
-                text = "Alfaaz • Barsaat",
+                text = playbackMessage,
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFFB8B2C7)
             )
+            TextButton(
+                onClick = { chooseSongs.launch(arrayOf("audio/mpeg", "audio/*")) }
+            ) {
+                Text("CHOOSE SONGS")
+            }
         }
         Text(
             text = if (musicEnabled) "ON" else "OFF",
