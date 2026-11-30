@@ -161,13 +161,21 @@ object HomeCards {
                         modifier = Modifier.weight(1f),
                         onClick = { uriHandler.openUri("https://discord.gg/zFnTvZEu8e") }
                     ) {
-                        Text("Discord")
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(painter = painterResource(R.drawable.ic_discord_vrx), contentDescription = null, modifier = Modifier.size(18.dp), tint = Color.Unspecified)
+                            Spacer(Modifier.width(7.dp))
+                            Text("Discord")
+                        }
                     }
                     Button(
                         modifier = Modifier.weight(1f),
                         onClick = openGameDirectory
                     ) {
-                        Text("Open Game Directory")
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(painter = painterResource(R.drawable.ic_folder_filled), contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(7.dp))
+                            Text("Game Files")
+                        }
                     }
                 }
             }
