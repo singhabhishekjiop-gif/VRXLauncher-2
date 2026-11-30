@@ -284,9 +284,24 @@ private fun VrxMusicControl() {
     }
 
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(
+                Brush.horizontalGradient(
+                    listOf(Color(0xCC251044), Color(0xCC11101F), Color(0xCC1B1230))
+                )
+            )
+            .border(1.dp, Color(0xFF9B4DDF).copy(alpha = 0.55f), RoundedCornerShape(18.dp))
+            .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_music_note),
+            contentDescription = "Music",
+            tint = Color(0xFFD78AFF),
+            modifier = Modifier.size(30.dp).padding(end = 5.dp)
+        )
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(2.dp)
