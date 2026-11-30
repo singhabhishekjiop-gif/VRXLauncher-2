@@ -18,6 +18,9 @@
 
 package com.movtery.zalithlauncher.ui.screens.content
 
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
@@ -91,7 +94,9 @@ fun MultiplayerScreen(
         currentKey = backScreenViewModel.mainScreen.currentKey
     ) { isVisible ->
         AnimatedRow(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Brush.verticalGradient(listOf(Color(0xFF10091D), Color(0xFF151020), Color(0xFF0B0B13)))),
             isVisible = isVisible,
             stagger = false, //同时进行
         ) {
