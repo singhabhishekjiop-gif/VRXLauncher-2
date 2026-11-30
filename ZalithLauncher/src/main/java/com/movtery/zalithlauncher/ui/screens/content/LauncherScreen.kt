@@ -138,6 +138,7 @@ fun LauncherScreen(
     onLaunchGame: (Version?) -> Unit,
     onQuickPlayServer: (Version?, String) -> Unit,
     onOpenLink: (String) -> Unit,
+    openGameDirectory: () -> Unit,
     startGuideOnce: (GuideKeys.Keys) -> Unit,
 ) {
     LaunchedEffect(Unit) {
@@ -225,7 +226,8 @@ fun LauncherScreen(
                             onLaunchGame(version)
                         },
                         onQuickPlayServer = onQuickPlayServer,
-                        onOpenVersionSettings = navigateToVersions
+                        onOpenVersionSettings = navigateToVersions,
+                        openGameDirectory = openGameDirectory
                     )
                 }
 
@@ -272,6 +274,7 @@ private fun ContentMenu(
     onLaunchGame: (Version) -> Unit,
     onQuickPlayServer: (Version?, String) -> Unit,
     onOpenVersionSettings: (Version) -> Unit,
+    openGameDirectory: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val ctx = rememberAnimatedContext(isVisible = isVisible)
@@ -285,6 +288,7 @@ private fun ContentMenu(
         HomeGrid(
             state = gridState,
             isVisible = isVisible,
+            openGameDirectory = openGameDirectory,
             modifier = modifier
                 .fillMaxSize()
                 .animated(ctx)
