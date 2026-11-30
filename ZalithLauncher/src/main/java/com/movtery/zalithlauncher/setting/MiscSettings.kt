@@ -66,7 +66,7 @@ object MiscSettings : SettingsRegistry() {
     /**
      * 搜索整合包的初始搜索平台
      */
-    val searchModpackPlatform = enumSetting("searchModpackPlatform", Platform.CURSEFORGE)
+    val searchModpackPlatform = enumSetting("searchModpackPlatform", Platform.MODRINTH)
 
     /**
      * 搜索资源包的初始搜索平台
