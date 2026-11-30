@@ -234,6 +234,18 @@ fun HomeGrid(
                 center = Offset(w * 0.79f, h * 0.17f)
             )
 
+            // Tiny violet stars add depth to the night sky.
+            for (i in 0..54) {
+                val x = w * (((i * 37) % 97) / 97f)
+                val y = h * (0.035f + ((i * 19) % 34) / 100f)
+                val radius = if (i % 7 == 0) 2.2f else 1.1f
+                drawCircle(
+                    color = Color(0xFFD9C5FF).copy(alpha = if (i % 4 == 0) 0.82f else 0.42f),
+                    radius = radius,
+                    center = Offset(x, y)
+                )
+            }
+
             // Distant blocky mountain ridges
             val far = Path().apply {
                 moveTo(0f, h * 0.48f)
@@ -262,6 +274,19 @@ fun HomeGrid(
                 close()
             }
             drawPath(near, Color(0xFF11182A))
+
+            // A distant block-built fortress on the horizon.
+            val castle = Color(0xFF111020)
+            drawRect(castle, Offset(w * 0.70f, h * 0.39f), androidx.compose.ui.geometry.Size(w * 0.17f, h * 0.22f))
+            drawRect(castle, Offset(w * 0.675f, h * 0.34f), androidx.compose.ui.geometry.Size(w * 0.045f, h * 0.27f))
+            drawRect(castle, Offset(w * 0.835f, h * 0.32f), androidx.compose.ui.geometry.Size(w * 0.045f, h * 0.29f))
+            drawRect(castle, Offset(w * 0.735f, h * 0.30f), androidx.compose.ui.geometry.Size(w * 0.09f, h * 0.31f))
+            for (i in 0..5) {
+                val wx = w * (0.695f + i * 0.027f)
+                drawRect(Color(0xFFB45BFF).copy(alpha = 0.82f), Offset(wx, h * (0.43f + (i % 2) * 0.055f)), androidx.compose.ui.geometry.Size(w * 0.008f, h * 0.022f))
+            }
+            drawRect(Color(0xFF9D4DFF).copy(alpha = 0.75f), Offset(w * 0.774f, h * 0.49f), androidx.compose.ui.geometry.Size(w * 0.018f, h * 0.07f))
+            drawCircle(Color(0xFF9A45FF).copy(alpha = 0.16f), h * 0.09f, Offset(w * 0.78f, h * 0.52f))
 
             // Forest silhouettes
             for (i in 0..11) {
