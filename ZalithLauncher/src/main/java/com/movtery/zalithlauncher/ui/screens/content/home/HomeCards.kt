@@ -201,7 +201,6 @@ object HomeCards {
             }
         }
     }
-}
 
 @Composable
 private fun VrxMusicControl() {
