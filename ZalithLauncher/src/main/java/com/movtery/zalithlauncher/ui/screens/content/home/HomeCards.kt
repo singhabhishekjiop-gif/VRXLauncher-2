@@ -197,6 +197,8 @@ object HomeCards {
                 VrxMusicControl()
             }
         }
+    }
+}
 
 @Composable
 private fun VrxMusicControl() {
