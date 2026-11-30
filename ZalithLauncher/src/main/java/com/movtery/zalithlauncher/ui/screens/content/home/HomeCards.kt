@@ -18,6 +18,8 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,6 +31,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -109,53 +114,94 @@ object HomeCards {
         }
     }
 
-    /** VRX neon hero header shown above the launcher cards. */
+    /** VRX home identity panel. Keeps launcher actions/cards below it untouched. */
     private fun vrxBrandCard() = SystemCard(id = "system_vrx_brand") {
-        BackgroundCard(
-            modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.extraLarge
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 18.dp, vertical = 18.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        modifier = Modifier.size(58.dp),
-                        painter = painterResource(R.drawable.ic_launcher_foreground),
-                        contentDescription = "VRX Launcher logo",
-                        tint = androidx.compose.ui.graphics.Color.Unspecified
+        val shape = MaterialTheme.shapes.extraLarge
+        val violet = MaterialTheme.colorScheme.primary
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(shape)
+                .background(
+                    Brush.linearGradient(
+                        colors = listOf(
+                            Color(0xFF21133D),
+                            Color(0xFF171525),
+                            Color(0xFF101116)
+                        )
                     )
-                    Spacer(Modifier.width(14.dp))
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(3.dp)
-                    ) {
-                        Text(
-                            text = "VRX LAUNCHER 2",
-                            style = MaterialTheme.typography.headlineSmall,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Text(
-                            text = "MINECRAFT JAVA EDITION",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.78f)
-                        )
-                    }
-                }
-                androidx.compose.material3.HorizontalDivider(
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.65f),
-                    thickness = 1.dp
                 )
-                Text(
-                    text = "Your world. Your rules.",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                .border(
+                    width = 1.dp,
+                    color = violet.copy(alpha = 0.48f),
+                    shape = shape
+                )
+                .padding(horizontal = 18.dp, vertical = 17.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    modifier = Modifier.size(62.dp),
+                    painter = painterResource(R.drawable.ic_launcher_foreground),
+                    contentDescription = "VRX Launcher logo",
+                    tint = Color.Unspecified
+                )
+                Spacer(Modifier.width(13.dp))
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                ) {
+                    Text(
+                        text = "VRX LAUNCHER 2",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = Color(0xFFE9DDFF)
+                    )
+                    Text(
+                        text = "MINECRAFT JAVA EDITION",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Color(0xFFB9A6E8)
+                    )
+                }
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = violet.copy(alpha = 0.18f),
+                    contentColor = Color(0xFFD9C6FF)
+                ) {
+                    Text(
+                        text = "VRX",
+                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
+                        style = MaterialTheme.typography.labelSmall
+                    )
+                }
+            }
+            androidx.compose.material3.HorizontalDivider(
+                color = violet.copy(alpha = 0.42f),
+                thickness = 1.dp
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "YOUR WORLD. YOUR RULES.",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.White
+                    )
+                    Text(
+                        text = "Build • Explore • Play",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFFB8B2C7)
+                    )
+                }
+                Icon(
+                    painter = painterResource(R.drawable.ic_launcher_foreground),
+                    contentDescription = null,
+                    modifier = Modifier.size(27.dp).alpha(0.55f),
+                    tint = Color.Unspecified
                 )
             }
         }
