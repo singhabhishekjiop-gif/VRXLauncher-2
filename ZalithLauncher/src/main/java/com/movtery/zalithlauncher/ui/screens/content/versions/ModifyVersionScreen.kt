@@ -18,6 +18,9 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions
 
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
@@ -210,6 +213,7 @@ private fun ModifyVersionContent(
         AnimatedLazyColumn(
             modifier = Modifier
                 .fillMaxSize()
+                .background(Brush.verticalGradient(listOf(Color(0xFF10091D), Color(0xFF151020), Color(0xFF0B0B13))))
                 .nonInteractiveScrollbar(
                     state = scrollState.scrollIndicatorState!!,
                     orientation = Orientation.Vertical,
