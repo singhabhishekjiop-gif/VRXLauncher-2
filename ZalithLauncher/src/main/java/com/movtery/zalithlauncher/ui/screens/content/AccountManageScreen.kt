@@ -19,6 +19,8 @@
 package com.movtery.zalithlauncher.ui.screens.content
 
 import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -49,11 +51,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.movtery.zalithlauncher.R
@@ -237,8 +242,11 @@ private fun AccountManageContent(
         ActionsLayout(
             isVisible = isVisible,
             modifier = Modifier
-                .fillMaxHeight()
+                 .fillMaxHeight()
                 .padding(all = 12.dp)
+                .clip(RoundedCornerShape(22.dp))
+                .background(Brush.verticalGradient(listOf(Color(0xCC251044), Color(0xCC12101F))))
+                .border(1.dp, Color(0xFF9B4DDF).copy(alpha = 0.5f), RoundedCornerShape(22.dp))
                 .weight(3f),
             currentAccount = profileUiState.currentAccount,
             actions = actions
@@ -247,8 +255,11 @@ private fun AccountManageContent(
         AccountsLayout(
             isVisible = isVisible,
             modifier = Modifier
-                .fillMaxHeight()
+                 .fillMaxHeight()
                 .padding(top = 12.dp, end = 12.dp, bottom = 12.dp)
+                .clip(RoundedCornerShape(22.dp))
+                .background(Brush.verticalGradient(listOf(Color(0xCC1B1230), Color(0xCC10101B))))
+                .border(1.dp, Color(0xFF8B35FF).copy(alpha = 0.45f), RoundedCornerShape(22.dp))
                 .weight(7f),
             accounts = profileUiState.accounts,
             currentAccount = profileUiState.currentAccount,
