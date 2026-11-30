@@ -109,36 +109,54 @@ object HomeCards {
         }
     }
 
-    /** VRX brand header shown above the home cards. */
+    /** VRX neon hero header shown above the launcher cards. */
     private fun vrxBrandCard() = SystemCard(id = "system_vrx_brand") {
         BackgroundCard(
             modifier = Modifier.fillMaxWidth(),
             shape = MaterialTheme.shapes.extraLarge
         ) {
-            Row(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 18.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically
+                    .padding(horizontal = 18.dp, vertical = 18.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                Icon(
-                    modifier = Modifier.size(42.dp),
-                    painter = painterResource(R.drawable.ic_launcher_foreground),
-                    contentDescription = "VRX Launcher logo",
-                    tint = androidx.compose.ui.graphics.Color.Unspecified
-                )
-                Spacer(Modifier.width(12.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        text = "VRX Launcher 2",
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.primary
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        modifier = Modifier.size(58.dp),
+                        painter = painterResource(R.drawable.ic_launcher_foreground),
+                        contentDescription = "VRX Launcher logo",
+                        tint = androidx.compose.ui.graphics.Color.Unspecified
                     )
-                    Text(
-                        text = "Minecraft Java Edition",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
+                    Spacer(Modifier.width(14.dp))
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(3.dp)
+                    ) {
+                        Text(
+                            text = "VRX LAUNCHER 2",
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Text(
+                            text = "MINECRAFT JAVA EDITION",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.78f)
+                        )
+                    }
                 }
+                androidx.compose.material3.HorizontalDivider(
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.65f),
+                    thickness = 1.dp
+                )
+                Text(
+                    text = "Your world. Your rules.",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
             }
         }
     }
