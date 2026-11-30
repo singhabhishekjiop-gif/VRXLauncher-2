@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -101,13 +102,13 @@ object HomeCards {
                     .background(
                         Brush.linearGradient(
                             colors = listOf(
-                                Color(0xFF21133D),
-                                Color(0xFF171525),
-                                Color(0xFF101116)
+                                Color(0xEE160B2B),
+                                Color(0xE8101020),
+                                Color(0xF5080712)
                             )
                         )
                     )
-                    .border(1.dp, violet.copy(alpha = 0.48f), shape)
+                    .border(1.4.dp, Brush.linearGradient(colors = listOf(Color(0xFFE879FF), Color(0xFF8B35FF), Color(0xFF4A1B8C))), shape)
                     .padding(horizontal = 18.dp, vertical = 17.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
@@ -116,7 +117,7 @@ object HomeCards {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        modifier = Modifier.size(62.dp),
+                        modifier = Modifier.size(70.dp),
                         painter = painterResource(R.drawable.ic_launcher_foreground),
                         contentDescription = "VRX Launcher logo",
                         tint = Color.Unspecified
@@ -174,7 +175,9 @@ object HomeCards {
                 ) {
                     Button(
                         modifier = Modifier.weight(1f),
-                        onClick = { uriHandler.openUri("https://discord.gg/zFnTvZEu8e") }
+                        onClick = { uriHandler.openUri("https://discord.gg/zFnTvZEu8e") },
+                        shape = RoundedCornerShape(16.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7628C9), contentColor = Color.White)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(painter = painterResource(R.drawable.ic_discord_vrx), contentDescription = null, modifier = Modifier.size(18.dp), tint = Color.Unspecified)
@@ -184,7 +187,9 @@ object HomeCards {
                     }
                     Button(
                         modifier = Modifier.weight(1f),
-                        onClick = openGameDirectory
+                        onClick = openGameDirectory,
+                        shape = RoundedCornerShape(16.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF28203D), contentColor = Color(0xFFE9DDFF))
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(painter = painterResource(R.drawable.ic_folder_filled), contentDescription = null, modifier = Modifier.size(18.dp))
