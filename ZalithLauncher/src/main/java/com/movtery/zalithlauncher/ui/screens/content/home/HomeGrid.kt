@@ -24,6 +24,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
@@ -56,6 +57,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
@@ -207,6 +210,98 @@ fun HomeGrid(
                 )
             }
     ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val w = size.width
+            val h = size.height
+
+            // Night sky and soft violet horizon glow
+            drawRect(
+                brush = Brush.verticalGradient(
+                    0f to Color(0xFF090B1B),
+                    0.48f to Color(0xFF29204D),
+                    0.78f to Color(0xFF17172D),
+                    1f to Color(0xFF080A13)
+                )
+            )
+            drawCircle(
+                color = Color(0xFFBBA6FF).copy(alpha = 0.72f),
+                radius = h * 0.055f,
+                center = Offset(w * 0.79f, h * 0.17f)
+            )
+            drawCircle(
+                color = Color(0xFFEEE8FF).copy(alpha = 0.22f),
+                radius = h * 0.075f,
+                center = Offset(w * 0.79f, h * 0.17f)
+            )
+
+            // Distant blocky mountain ridges
+            val far = Path().apply {
+                moveTo(0f, h * 0.48f)
+                lineTo(w * 0.13f, h * 0.31f)
+                lineTo(w * 0.23f, h * 0.43f)
+                lineTo(w * 0.38f, h * 0.23f)
+                lineTo(w * 0.51f, h * 0.43f)
+                lineTo(w * 0.67f, h * 0.29f)
+                lineTo(w * 0.82f, h * 0.44f)
+                lineTo(w, h * 0.28f)
+                lineTo(w, h)
+                lineTo(0f, h)
+                close()
+            }
+            drawPath(far, Color(0xFF252344))
+            val near = Path().apply {
+                moveTo(0f, h * 0.62f)
+                lineTo(w * 0.16f, h * 0.49f)
+                lineTo(w * 0.29f, h * 0.62f)
+                lineTo(w * 0.46f, h * 0.45f)
+                lineTo(w * 0.61f, h * 0.61f)
+                lineTo(w * 0.78f, h * 0.46f)
+                lineTo(w, h * 0.59f)
+                lineTo(w, h)
+                lineTo(0f, h)
+                close()
+            }
+            drawPath(near, Color(0xFF11182A))
+
+            // Forest silhouettes
+            for (i in 0..11) {
+                val x = w * (i / 11f)
+                val base = h * (0.69f + (i % 3) * 0.035f)
+                val treeHeight = h * (0.13f + (i % 4) * 0.025f)
+                val tree = Path().apply {
+                    moveTo(x, base - treeHeight)
+                    lineTo(x - w * 0.035f, base - treeHeight * 0.42f)
+                    lineTo(x - w * 0.018f, base - treeHeight * 0.42f)
+                    lineTo(x - w * 0.045f, base)
+                    lineTo(x + w * 0.045f, base)
+                    lineTo(x + w * 0.018f, base - treeHeight * 0.42f)
+                    lineTo(x + w * 0.035f, base - treeHeight * 0.42f)
+                    close()
+                }
+                drawPath(tree, Color(0xFF080F19))
+            }
+
+            // Warm lantern-like lights in the valley
+            listOf(
+                Offset(w * 0.12f, h * 0.72f),
+                Offset(w * 0.86f, h * 0.68f),
+                Offset(w * 0.72f, h * 0.84f),
+                Offset(w * 0.31f, h * 0.88f)
+            ).forEach { point ->
+                drawCircle(Color(0xFFFFA34D).copy(alpha = 0.16f), h * 0.035f, point)
+                drawCircle(Color(0xFFFFB86B).copy(alpha = 0.8f), h * 0.006f, point)
+            }
+
+            // Dark foreground fade keeps launcher cards readable
+            drawRect(
+                brush = Brush.verticalGradient(
+                    0f to Color(0x33070A14),
+                    0.5f to Color(0x55070A14),
+                    1f to Color(0xDD070811)
+                )
+            )
+        }
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
