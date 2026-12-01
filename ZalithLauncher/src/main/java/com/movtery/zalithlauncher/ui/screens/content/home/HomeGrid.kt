@@ -340,7 +340,7 @@ fun HomeGrid(
                         .padding(horizontal = 10.dp, vertical = 6.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    VrxLandscapeHeader()
+                    VrxLandscapeHeader(openGameDirectory)
                     Row(
                         modifier = Modifier
                             .weight(1f)
