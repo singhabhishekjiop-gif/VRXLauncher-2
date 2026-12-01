@@ -404,8 +404,8 @@ fun HomeGrid(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     VrxLandscapeHeader(openGameDirectory)
                     Row(
@@ -451,14 +451,24 @@ fun HomeGrid(
                         }
                     }
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 2.dp, vertical = 2.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Box(modifier = Modifier.weight(0.62f)) {
+                        Box(
+                            modifier = Modifier
+                                .weight(0.62f)
+                                .padding(vertical = 2.dp)
+                        ) {
                             VrxLandscapeMusicBar()
                         }
-                        Box(modifier = Modifier.weight(0.38f)) {
+                        Box(
+                            modifier = Modifier
+                                .weight(0.38f)
+                                .padding(vertical = 2.dp)
+                        ) {
                             VrxLargePlayButton()
                         }
                     }
