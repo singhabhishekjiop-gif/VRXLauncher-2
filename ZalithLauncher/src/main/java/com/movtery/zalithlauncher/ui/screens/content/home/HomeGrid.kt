@@ -399,7 +399,6 @@ fun HomeGrid(
 
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val landscape = maxWidth > maxHeight
-            val systemCards = HomeCards.systemCards(openGameDirectory)
 
             if (landscape) {
                 Column(
@@ -452,25 +451,15 @@ fun HomeGrid(
                     modifier = Modifier
                         .fillMaxSize()
                         .verticalScroll(scrollState)
-                        .padding(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                        .padding(horizontal = 12.dp, vertical = 12.dp)
+                        .padding(bottom = 168.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    if (systemCards.isNotEmpty()) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = 6.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            systemCards.forEach { systemCard ->
-                                key(systemCard.id) {
-                                    Box(modifier = Modifier.padding(horizontal = 6.dp)) {
-                                        systemCard.content()
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    VrxPortraitHeader(openGameDirectory)
+                    VrxPortraitQuickActions()
+                    VrxUpdatePanel()
+                    VrxLandscapeMusicBar()
+                    VrxLargePlayButton()
 
                     CardGrid(
                         state = state,
