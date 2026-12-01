@@ -37,6 +37,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -221,7 +222,14 @@ private fun TabMenu(
                         text = stringResource(item.textRes),
                         style = MaterialTheme.typography.labelMedium
                     )
-                }
+                },
+                colors = NavigationRailItemDefaults.colors(
+                    selectedIconColor = Color(0xFFE9D8FF),
+                    selectedTextColor = Color(0xFFF3E9FF),
+                    indicatorColor = Color(0xFF7137A8).copy(alpha = 0.42f),
+                    unselectedIconColor = Color(0xFFB7A8C9),
+                    unselectedTextColor = Color(0xFFB7A8C9)
+                )
             )
 
             Spacer(modifier = Modifier.height(8.dp))
