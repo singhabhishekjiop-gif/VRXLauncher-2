@@ -39,6 +39,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.movtery.zalithlauncher.game.account.AccountsManager
 import com.movtery.zalithlauncher.game.account.getAccountTypeName
+import com.movtery.zalithlauncher.game.version.installed.VersionsManager
+import com.movtery.zalithlauncher.ui.screens.content.home.version.LocalHomeCardLauncher
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -464,4 +466,44 @@ fun VrxUpdatePanel() {
 @Composable
 fun VrxLandscapeMusicBar() {
     VrxMusicControl()
+}
+
+
+/** Large reference-style launch control, wired to the currently selected version. */
+@Composable
+fun VrxLargePlayButton() {
+    val version = VersionsManager.currentVersion.value
+    val launch = LocalHomeCardLauncher.current
+    Button(
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.dp, Color(0xFFE36BFF), RoundedCornerShape(28.dp)),
+        enabled = version != null,
+        onClick = { version?.let(launch) },
+        shape = RoundedCornerShape(28.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = Color(0xFF5A0DB6),
+            contentColor = Color.White,
+            disabledContainerColor = Color(0xFF24152F),
+            disabledContentColor = Color(0xFFAAA0B5)
+        ),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(
+            horizontal = 20.dp,
+            vertical = 13.dp
+        )
+    ) {
+        Column(
+            modifier = Modifier.weight(1f),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text("▶  PLAY", style = MaterialTheme.typography.headlineSmall)
+            Text(
+                if (version == null) "No version selected" else "Selected version",
+                style = MaterialTheme.typography.labelSmall,
+                color = Color(0xFFE0B7FF)
+            )
+        }
+        Text("›", style = MaterialTheme.typography.headlineLarge, color = Color.White)
+    }
 }
