@@ -383,15 +383,22 @@ fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
         Spacer(Modifier.width(8.dp))
         listOf(
             R.drawable.ic_sports_esports_filled to "Game",
-            R.drawable.ic_video_settings to "Controls",
+            R.drawable.ic_videogame_asset_outlined to "Controls",
             R.drawable.ic_group_filled to "Players"
         ).forEach { (icon, label) ->
             Column(
                 modifier = Modifier
                     .size(width = 58.dp, height = 54.dp)
                     .clip(RoundedCornerShape(15.dp))
-                    .background(Color(0xB5100A24))
-                    .border(1.dp, Color(0xFF7927C8), RoundedCornerShape(15.dp)),
+                    .background(
+                        if (label == "Game") Brush.verticalGradient(listOf(Color(0xFF32105D), Color(0xCC130A28)))
+                        else Color(0xB5100A24)
+                    )
+                    .border(
+                        if (label == "Game") 1.8.dp else 1.dp,
+                        if (label == "Game") Color(0xFFD44CFF) else Color(0xFF7927C8),
+                        RoundedCornerShape(15.dp)
+                    ),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
