@@ -91,9 +91,9 @@ object HomeCards {
 
     private fun vrxBrandCard(openGameDirectory: () -> Unit) =
         SystemCard(id = "system_vrx_brand") {
-            val shape = MaterialTheme.shapes.extraLarge
-            val violet = MaterialTheme.colorScheme.primary
+            val shape = RoundedCornerShape(22.dp)
             val uriHandler = LocalUriHandler.current
+            val violet = Color(0xFFB12CFF)
 
             Column(
                 modifier = Modifier
@@ -102,107 +102,92 @@ object HomeCards {
                     .background(
                         Brush.linearGradient(
                             colors = listOf(
-                                Color(0xEE160B2B),
-                                Color(0xE8101020),
-                                Color(0xF5080712)
+                                Color(0xE916092C),
+                                Color(0xE80A0A19),
+                                Color(0xF510071E)
                             )
                         )
                     )
-                    .border(1.4.dp, Brush.linearGradient(colors = listOf(Color(0xFFE879FF), Color(0xFF8B35FF), Color(0xFF4A1B8C))), shape)
-                    .padding(horizontal = 18.dp, vertical = 17.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                    .border(1.5.dp, Brush.horizontalGradient(listOf(Color(0xFFE05BFF), Color(0xFF7625FF))), shape)
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        modifier = Modifier.size(70.dp),
+                        modifier = Modifier.size(52.dp),
                         painter = painterResource(R.drawable.ic_launcher_foreground),
                         contentDescription = "VRX Launcher logo",
                         tint = Color.Unspecified
                     )
-                    Spacer(Modifier.width(13.dp))
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(3.dp)
-                    ) {
-                        Text(
-                            text = "VRX LAUNCHER 2",
-                            style = MaterialTheme.typography.headlineSmall,
-                            color = Color(0xFFE9DDFF)
-                        )
-                        Text(
-                            text = "MINECRAFT JAVA EDITION",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = Color(0xFFB9A6E8)
-                        )
+                    Spacer(Modifier.width(10.dp))
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                        Text("VRX LAUNCHER 2", style = MaterialTheme.typography.headlineSmall, color = Color.White)
+                        Text("MINECRAFT JAVA EDITION", style = MaterialTheme.typography.labelMedium, color = Color(0xFFC9A7FF))
                     }
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = violet.copy(alpha = 0.18f),
-                        contentColor = Color(0xFFD9C6FF)
-                    ) {
-                        Text(
-                            text = "VRX",
-                            modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
-                            style = MaterialTheme.typography.labelSmall
-                        )
+                    Surface(shape = RoundedCornerShape(50), color = Color(0xFF54218B)) {
+                        Text("VRX", modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), color = Color.White)
                     }
                 }
 
-                androidx.compose.material3.HorizontalDivider(
-                    color = violet.copy(alpha = 0.42f),
-                    thickness = 1.dp
-                )
+                androidx.compose.material3.HorizontalDivider(color = violet.copy(alpha = 0.65f), thickness = 1.dp)
 
-                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color(0x99100920))
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(painter = painterResource(R.drawable.ic_discord_vrx), contentDescription = null, tint = violet, modifier = Modifier.size(22.dp))
+                        Spacer(Modifier.width(9.dp))
+                        Text("VRX Launcher 2", style = MaterialTheme.typography.titleMedium, color = Color.White)
+                        Spacer(Modifier.weight(1f))
+                        Text("UPDATE", style = MaterialTheme.typography.labelMedium, color = violet)
+                    }
                     Text(
-                        text = "YOUR WORLD. YOUR RULES.",
-                        style = MaterialTheme.typography.titleMedium,
+                        "Your World. Your Rules.",
+                        style = MaterialTheme.typography.titleLarge,
                         color = Color.White
                     )
                     Text(
-                        text = "Build • Explore • Play",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFFB8B2C7)
+                        "Build • Explore • Play",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color(0xFFD0C5E4)
                     )
-                }
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Button(
-                        modifier = Modifier.weight(1f),
-                        onClick = { uriHandler.openUri("https://discord.gg/zFnTvZEu8e") },
-                        shape = RoundedCornerShape(16.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7628C9), contentColor = Color.White)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Button(
+                            modifier = Modifier.weight(1f),
+                            onClick = { uriHandler.openUri("https://discord.gg/zFnTvZEu8e") },
+                            shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7628C9), contentColor = Color.White)
+                        ) {
                             Icon(painter = painterResource(R.drawable.ic_discord_vrx), contentDescription = null, modifier = Modifier.size(18.dp), tint = Color.Unspecified)
-                            Spacer(Modifier.width(7.dp))
+                            Spacer(Modifier.width(6.dp))
                             Text("Discord")
                         }
-                    }
-                    Button(
-                        modifier = Modifier.weight(1f),
-                        onClick = openGameDirectory,
-                        shape = RoundedCornerShape(16.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF28203D), contentColor = Color(0xFFE9DDFF))
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Button(
+                            modifier = Modifier.weight(1f),
+                            onClick = openGameDirectory,
+                            shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF28203D), contentColor = Color.White)
+                        ) {
                             Icon(painter = painterResource(R.drawable.ic_folder_filled), contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(7.dp))
+                            Spacer(Modifier.width(6.dp))
                             Text("Game Files")
                         }
                     }
                 }
-
                 VrxMusicControl()
             }
         }
-    }
 
 @Composable
 private fun VrxMusicControl() {
