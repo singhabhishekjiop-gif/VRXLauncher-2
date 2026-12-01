@@ -420,9 +420,12 @@ fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
         IconButton(onClick = openGameDirectory) {
             Icon(painterResource(R.drawable.ic_folder_filled), contentDescription = "Open Game Directory", tint = Color(0xFFEAD8FF), modifier = Modifier.size(24.dp))
         }
-        IconButton(onClick = { uriHandler.openUri("https://discord.gg/zFnTvZEu8e") }) {
-            Icon(painterResource(R.drawable.ic_settings_filled), contentDescription = "Settings", tint = Color(0xFFF4E9FF), modifier = Modifier.size(27.dp))
-        }
+        Icon(
+            painter = painterResource(R.drawable.ic_settings_filled),
+            contentDescription = "Settings",
+            tint = Color(0xFFF4E9FF),
+            modifier = Modifier.size(30.dp).padding(2.dp)
+        )
     }
 }
 
