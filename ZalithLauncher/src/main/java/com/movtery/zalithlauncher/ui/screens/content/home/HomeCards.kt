@@ -333,15 +333,17 @@ private fun VrxMusicControl() {
                     if (selectedTracks.isNotEmpty()) {
                         trackIndex = (trackIndex - 1 + selectedTracks.size) % selectedTracks.size
                     }
-                }
-            ) { Text("PREV", maxLines = 1) }
+                },
+                colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = Color(0xFFE7C5FF), disabledContentColor = Color(0xFF766A80))
+            ) { Text("◀", maxLines = 1, style = MaterialTheme.typography.titleMedium) }
             TextButton(
                 modifier = Modifier.weight(1f),
                 onClick = {
                     musicEnabled = !musicEnabled
                     preferences.edit().putBoolean("music_enabled", musicEnabled).apply()
                 }
-            ) { Text(if (musicEnabled) "PAUSE" else "PLAY", maxLines = 1) }
+            , colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = Color(0xFFFFD5FF))
+            ) { Text(if (musicEnabled) "Ⅱ" else "▶", maxLines = 1, style = MaterialTheme.typography.titleMedium) }
             TextButton(
                 modifier = Modifier.weight(1f),
                 enabled = selectedTracks.isNotEmpty(),
@@ -350,11 +352,13 @@ private fun VrxMusicControl() {
                         trackIndex = (trackIndex + 1) % selectedTracks.size
                     }
                 }
-            ) { Text("NEXT", maxLines = 1) }
+            , colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = Color(0xFFE7C5FF), disabledContentColor = Color(0xFF766A80))
+            ) { Text("▶▶", maxLines = 1, style = MaterialTheme.typography.titleMedium) }
             TextButton(
                 modifier = Modifier.weight(1f),
                 onClick = { chooseSongs.launch(arrayOf("audio/mpeg", "audio/*")) }
-            ) { Text("CHOOSE", maxLines = 1) }
+            , colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = Color(0xFFE7C5FF))
+            ) { Text("＋", maxLines = 1, style = MaterialTheme.typography.titleMedium) }
         }
     }
 }
