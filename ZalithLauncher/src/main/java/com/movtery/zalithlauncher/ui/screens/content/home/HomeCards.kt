@@ -439,37 +439,72 @@ fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
 /** Update panel based on the supplied VRX Launcher reference. */
 @Composable
 fun VrxUpdatePanel() {
-    val shape = RoundedCornerShape(20.dp)
+    val version = VersionsManager.currentVersion.value
+    val openVersionSettings = LocalHomeCardVersionSettings.current
+    val shape = RoundedCornerShape(22.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Brush.verticalGradient(listOf(Color(0xE6100B22), Color(0xD90A0718))))
-            .border(1.dp, Color(0xFF9E35FF), shape)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(7.dp)
+            .background(Brush.verticalGradient(listOf(Color(0xEA10091F), Color(0xE60A0718))))
+            .border(1.4.dp, Color(0xFF9E35FF), shape)
+            .padding(horizontal = 20.dp, vertical = 15.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("◆", color = Color(0xFFD43CFF), style = MaterialTheme.typography.titleLarge)
-            Spacer(Modifier.width(8.dp))
+            Text("📢", style = MaterialTheme.typography.titleLarge)
+            Spacer(Modifier.width(10.dp))
             Text(
-                "VRX Launcher 2",
+                "VRX Launcher 2.3.0 is now available",
                 color = Color.White,
-                style = MaterialTheme.typography.titleLarge
+                style = MaterialTheme.typography.titleLarge,
+                maxLines = 1
             )
             Spacer(Modifier.weight(1f))
-            Text("UPDATE", color = Color(0xFFCE54FF), style = MaterialTheme.typography.labelLarge)
+            Text("8 / 11 / 2026", color = Color(0xFFD34CFF), style = MaterialTheme.typography.labelLarge)
         }
         Text(
-            "What's new:",
-            color = Color(0xFFD34CFF),
-            style = MaterialTheme.typography.titleMedium
-        )
-        Text(
-            "• Improved launcher interface\n• Minecraft version cards\n• Music player and game directory access",
+            "This update adds PresenceX integration and improves compatibility with mods, microphones and Minecraft 26.3.",
             color = Color(0xFFF0E9FF),
-            style = MaterialTheme.typography.bodyMedium
+            style = MaterialTheme.typography.bodyLarge
         )
+        Box(Modifier.fillMaxWidth().height(1.dp).background(Brush.horizontalGradient(listOf(Color(0xFFD83DFF), Color(0xFF6E25C7), Color.Transparent))))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("★", color = Color(0xFFD34CFF), style = MaterialTheme.typography.titleLarge)
+            Spacer(Modifier.width(8.dp))
+            Text("What's new:", color = Color(0xFFD34CFF), style = MaterialTheme.typography.titleLarge)
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            listOf(
+                "New PresenceX integration to show your Minecraft activity on Discord.",
+                "Sharing world names and server addresses is optional.",
+                "New keyboard, mouse and controller settings, supports many controllers."
+            ).forEach { item ->
+                Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("◆", color = Color(0xFFD34CFF), style = MaterialTheme.typography.bodyMedium)
+                    Text(item, color = Color(0xFFF0E9FF), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+        Button(
+            onClick = { version?.let(openVersionSettings) },
+            enabled = version != null,
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFF180B2C),
+                contentColor = Color(0xFFE7B9FF),
+                disabledContainerColor = Color(0xFF180B2C),
+                disabledContentColor = Color(0xFF8F7B9F)
+            ),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFD03DFF)),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 8.dp)
+        ) {
+            Text("⬡", style = MaterialTheme.typography.titleLarge)
+            Spacer(Modifier.width(12.dp))
+            Text("Versions", style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.width(20.dp))
+            Text("›", style = MaterialTheme.typography.headlineSmall)
+        }
     }
 }
 
