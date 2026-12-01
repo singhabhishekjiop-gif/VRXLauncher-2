@@ -378,8 +378,17 @@ fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
                 tint = Color(0xFFDAB7FF),
                 modifier = Modifier.size(20.dp)
             )
+            Text("GAME DIR", color = Color(0xFFE8D8FF))
         }
-        Text("VRX", color = Color(0xFFCE7CFF), style = MaterialTheme.typography.labelLarge)
+        val uriHandler = LocalUriHandler.current
+        TextButton(onClick = { uriHandler.openUri("https://discord.gg/zFnTvZEu8e") }) {
+            Icon(
+                painter = painterResource(R.drawable.ic_discord_vrx),
+                contentDescription = "Discord",
+                tint = Color.Unspecified,
+                modifier = Modifier.size(21.dp)
+            )
+        }
     }
 }
 
