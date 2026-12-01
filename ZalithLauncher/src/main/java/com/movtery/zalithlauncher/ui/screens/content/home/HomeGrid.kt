@@ -327,44 +327,94 @@ fun HomeGrid(
             )
         }
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(scrollState)
-                .padding(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val landscape = maxWidth > maxHeight
             val systemCards = HomeCards.systemCards(openGameDirectory)
-            if (!systemCards.isEmpty()) {
-                Column(
+
+            if (landscape) {
+                Row(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 6.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                        .fillMaxSize()
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    systemCards.forEach { systemCard ->
-                        key(systemCard.id) {
-                            Box(modifier = Modifier.padding(horizontal = 6.dp)) {
-                                systemCard.content()
+                    Column(
+                        modifier = Modifier
+                            .weight(0.43f)
+                            .fillMaxHeight()
+                            .verticalScroll(scrollState),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        systemCards.forEach { systemCard ->
+                            key(systemCard.id) {
+                                Box(modifier = Modifier.fillMaxWidth()) {
+                                    systemCard.content()
+                                }
                             }
                         }
                     }
+                    Box(
+                        modifier = Modifier
+                            .weight(0.57f)
+                            .fillMaxHeight()
+                    ) {
+                        CardGrid(
+                            state = state,
+                            containerColor = cardColor(),
+                            contentColor = onCardColor(),
+                            cardBackground = { base ->
+                                base.backgroundGlass(
+                                    blur = LauncherSettings.backgroundBlur.state,
+                                    color = cardColor(),
+                                    enabled = true
+                                )
+                            }
+                        )
+                    }
+                }
+            } else {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(scrollState)
+                        .padding(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    if (systemCards.isNotEmpty()) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 6.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            systemCards.forEach { systemCard ->
+                                key(systemCard.id) {
+                                    Box(modifier = Modifier.padding(horizontal = 6.dp)) {
+                                        systemCard.content()
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    CardGrid(
+                        state = state,
+                        containerColor = cardColor(),
+                        contentColor = onCardColor(),
+                        cardBackground = { base ->
+                            base.backgroundGlass(
+                                blur = LauncherSettings.backgroundBlur.state,
+                                color = cardColor(),
+                                enabled = true
+                            )
+                        }
+                    )
                 }
             }
-
-            CardGrid(
-                state = state,
-                containerColor = cardColor(),
-                contentColor = onCardColor(),
-                cardBackground = { base ->
-                    base.backgroundGlass(
-                        blur = LauncherSettings.backgroundBlur.state,
-                        color = cardColor(),
-                        enabled = true
-                    )
-                },
-            )
         }
+
         CardGridAutoScroll(
             state = state,
             scrollState = scrollState
