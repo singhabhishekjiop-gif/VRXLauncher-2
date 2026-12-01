@@ -91,7 +91,7 @@ object HomeCards {
 
     private fun vrxBrandCard(openGameDirectory: () -> Unit) =
         SystemCard(id = "system_vrx_brand") {
-            val shape = RoundedCornerShape(22.dp)
+            val shape = RoundedCornerShape(20.dp)
             val uriHandler = LocalUriHandler.current
             val violet = Color(0xFFB12CFF)
 
@@ -102,89 +102,80 @@ object HomeCards {
                     .background(
                         Brush.linearGradient(
                             colors = listOf(
-                                Color(0xE916092C),
-                                Color(0xE80A0A19),
-                                Color(0xF510071E)
+                                Color(0xF01B1030),
+                                Color(0xE90D0B1B),
+                                Color(0xF0140A24)
                             )
                         )
                     )
-                    .border(1.5.dp, Brush.horizontalGradient(listOf(Color(0xFFE05BFF), Color(0xFF7625FF))), shape)
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                    .border(
+                        1.dp,
+                        Brush.horizontalGradient(
+                            listOf(Color(0xFFE05BFF), Color(0xFF7625FF))
+                        ),
+                        shape
+                    )
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        modifier = Modifier.size(52.dp),
+                        modifier = Modifier.size(44.dp),
                         painter = painterResource(R.drawable.ic_launcher_foreground),
                         contentDescription = "VRX Launcher logo",
                         tint = Color.Unspecified
                     )
-                    Spacer(Modifier.width(10.dp))
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                        Text("VRX LAUNCHER 2", style = MaterialTheme.typography.headlineSmall, color = Color.White)
-                        Text("MINECRAFT JAVA EDITION", style = MaterialTheme.typography.labelMedium, color = Color(0xFFC9A7FF))
-                    }
-                    Surface(shape = RoundedCornerShape(50), color = Color(0xFF54218B)) {
-                        Text("VRX", modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), color = Color.White)
-                    }
-                }
-
-                androidx.compose.material3.HorizontalDivider(color = violet.copy(alpha = 0.65f), thickness = 1.dp)
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(Color(0x99100920))
-                        .padding(horizontal = 14.dp, vertical = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(painter = painterResource(R.drawable.ic_discord_vrx), contentDescription = null, tint = violet, modifier = Modifier.size(22.dp))
-                        Spacer(Modifier.width(9.dp))
-                        Text("VRX Launcher 2", style = MaterialTheme.typography.titleMedium, color = Color.White)
-                        Spacer(Modifier.weight(1f))
-                        Text("UPDATE", style = MaterialTheme.typography.labelMedium, color = violet)
-                    }
+                    Spacer(Modifier.width(9.dp))
                     Text(
-                        "Your World. Your Rules.",
+                        "VRX LAUNCHER 2",
+                        modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.titleLarge,
                         color = Color.White
                     )
-                    Text(
-                        "Build • Explore • Play",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = Color(0xFFD0C5E4)
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    TextButton(
+                        onClick = { uriHandler.openUri("https://discord.gg/zFnTvZEu8e") }
                     ) {
-                        Button(
-                            modifier = Modifier.weight(1f),
-                            onClick = { uriHandler.openUri("https://discord.gg/zFnTvZEu8e") },
-                            shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7628C9), contentColor = Color.White)
-                        ) {
-                            Icon(painter = painterResource(R.drawable.ic_discord_vrx), contentDescription = null, modifier = Modifier.size(18.dp), tint = Color.Unspecified)
-                            Spacer(Modifier.width(6.dp))
-                            Text("Discord")
-                        }
-                        Button(
-                            modifier = Modifier.weight(1f),
-                            onClick = openGameDirectory,
-                            shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF28203D), contentColor = Color.White)
-                        ) {
-                            Icon(painter = painterResource(R.drawable.ic_folder_filled), contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text("Game Files")
-                        }
+                        Icon(
+                            painter = painterResource(R.drawable.ic_discord_vrx),
+                            contentDescription = "Discord",
+                            modifier = Modifier.size(20.dp),
+                            tint = Color.Unspecified
+                        )
+                        Spacer(Modifier.width(5.dp))
+                        Text("Discord", color = Color(0xFFE4C9FF))
                     }
                 }
+
+                androidx.compose.material3.HorizontalDivider(
+                    color = violet.copy(alpha = 0.55f),
+                    thickness = 1.dp
+                )
+
+                Button(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = openGameDirectory,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFF7027B8),
+                        contentColor = Color.White
+                    ),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                        horizontal = 12.dp,
+                        vertical = 8.dp
+                    )
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_folder_filled),
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(7.dp))
+                    Text("Open Game Directory")
+                }
+
                 VrxMusicControl()
             }
         }
@@ -294,7 +285,7 @@ private fun VrxMusicControl() {
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Text(
-                text = "VRX MUSIC",
+                text = "ALFAAZ",
                 style = MaterialTheme.typography.titleSmall,
                 color = Color(0xFFE9DDFF)
             )
