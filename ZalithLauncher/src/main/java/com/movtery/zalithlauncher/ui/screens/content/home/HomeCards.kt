@@ -43,6 +43,7 @@ import com.movtery.zalithlauncher.game.account.AccountsManager
 import com.movtery.zalithlauncher.game.account.getAccountTypeName
 import com.movtery.zalithlauncher.game.version.installed.VersionsManager
 import com.movtery.zalithlauncher.ui.screens.content.home.version.LocalHomeCardLauncher
+import com.movtery.zalithlauncher.ui.screens.content.home.version.LocalHomeCardVersionSettings
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -395,9 +396,11 @@ fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
                 modifier = Modifier
                     .size(width = 58.dp, height = 54.dp)
                     .clip(RoundedCornerShape(15.dp))
-                    .background(
-                        if (label == "Game") Brush.verticalGradient(listOf(Color(0xFF32105D), Color(0xCC130A28)))
-                        else Color(0xB5100A24)
+                     .background(
+                        Brush.verticalGradient(
+                            if (label == "Game") listOf(Color(0xFF32105D), Color(0xCC130A28))
+                            else listOf(Color(0xB5100A24), Color(0x99100A24))
+                        )
                     )
                     .border(
                         if (label == "Game") 1.8.dp else 1.dp,
