@@ -409,15 +409,24 @@ fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xCC10091F))
-                .border(1.dp, Color(0xFF9A35EF), RoundedCornerShape(16.dp))
-                .padding(horizontal = 10.dp, vertical = 5.dp),
+                .background(Brush.horizontalGradient(listOf(Color(0xF51A0B31), Color(0xE80D081C))))
+                .border(1.4.dp, Color(0xFF9A35EF), RoundedCornerShape(16.dp))
+                .padding(horizontal = 12.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
-                modifier = Modifier.size(42.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF261044)),
+                modifier = Modifier
+                    .size(46.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Brush.verticalGradient(listOf(Color(0xFF32105D), Color(0xFF12091F))))
+                    .border(1.dp, Color(0xFFB43DFF), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
-            ) { Text("✦", color = Color(0xFFE6B5FF), style = MaterialTheme.typography.titleLarge) }
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("▪ ▪", color = Color(0xFFE95BFF), style = MaterialTheme.typography.labelSmall)
+                    Text("▰", color = Color(0xFFB84BFF), style = MaterialTheme.typography.titleMedium)
+                }
+            }
             Spacer(Modifier.width(8.dp))
             Column {
                 Text(accountName, color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1)
@@ -427,12 +436,21 @@ fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
         IconButton(onClick = openGameDirectory) {
             Icon(painterResource(R.drawable.ic_folder_filled), contentDescription = "Open Game Directory", tint = Color(0xFFEAD8FF), modifier = Modifier.size(24.dp))
         }
-        Icon(
-            painter = painterResource(R.drawable.ic_settings_filled),
-            contentDescription = "Settings",
-            tint = Color(0xFFF4E9FF),
-            modifier = Modifier.size(30.dp).padding(2.dp)
-        )
+        Box(
+            modifier = Modifier
+                .size(54.dp)
+                .clip(RoundedCornerShape(15.dp))
+                .background(Color(0xB5100A24))
+                .border(1.dp, Color(0xFF7927C8), RoundedCornerShape(15.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_settings_filled),
+                contentDescription = "Settings",
+                tint = Color(0xFFF4E9FF),
+                modifier = Modifier.size(30.dp)
+            )
+        }
     }
 }
 
