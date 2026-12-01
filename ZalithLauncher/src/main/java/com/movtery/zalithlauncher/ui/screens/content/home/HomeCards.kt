@@ -354,7 +354,7 @@ private fun VrxMusicControl() {
 
 /** Landscape home header matching the VRX reference layout. */
 @Composable
-fun VrxLandscapeHeader() {
+fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -371,6 +371,14 @@ fun VrxLandscapeHeader() {
         Text("VRX", color = Color.White, style = MaterialTheme.typography.headlineMedium)
         Text("  |  LAUNCHER 2", color = Color(0xFFE8D8FF), style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.weight(1f))
+        TextButton(onClick = openGameDirectory) {
+            Icon(
+                painter = painterResource(R.drawable.ic_folder_filled),
+                contentDescription = "Open Game Directory",
+                tint = Color(0xFFDAB7FF),
+                modifier = Modifier.size(20.dp)
+            )
+        }
         Text("VRX", color = Color(0xFFCE7CFF), style = MaterialTheme.typography.labelLarge)
     }
 }
