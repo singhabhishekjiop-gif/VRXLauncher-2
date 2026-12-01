@@ -366,62 +366,62 @@ fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
     val account by AccountsManager.currentAccountFlow.collectAsStateWithLifecycle()
     val accountName = account?.username ?: "Add account"
     val accountType = account?.let { getAccountTypeName(it) } ?: "Local account"
+    val uriHandler = LocalUriHandler.current
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 10.dp, vertical = 3.dp),
-        verticalAlignment = Alignment.CenterVertically
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Icon(
-            modifier = Modifier.size(42.dp),
+            modifier = Modifier.size(54.dp),
             painter = painterResource(R.drawable.ic_launcher_foreground),
-            contentDescription = "VRX",
+            contentDescription = "VRX Launcher logo",
             tint = Color.Unspecified
         )
+        Text("VRX", color = Color.White, style = MaterialTheme.typography.headlineLarge)
+        Text("| LAUNCHER 2", color = Color(0xFFF1E8FF), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.width(8.dp))
-        Text("VRX", color = Color.White, style = MaterialTheme.typography.headlineMedium)
-        Text("  |  LAUNCHER 2", color = Color(0xFFE8D8FF), style = MaterialTheme.typography.titleLarge)
+        listOf(
+            R.drawable.ic_sports_esports_filled to "Game",
+            R.drawable.ic_video_settings to "Controls",
+            R.drawable.ic_group_filled to "Players"
+        ).forEach { (icon, label) ->
+            Column(
+                modifier = Modifier
+                    .size(width = 58.dp, height = 54.dp)
+                    .clip(RoundedCornerShape(15.dp))
+                    .background(Color(0xB5100A24))
+                    .border(1.dp, Color(0xFF7927C8), RoundedCornerShape(15.dp)),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Icon(painterResource(icon), contentDescription = label, tint = Color(0xFFF4E9FF), modifier = Modifier.size(25.dp))
+            }
+        }
         Spacer(Modifier.weight(1f))
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(16.dp))
                 .background(Color(0xCC10091F))
-                .border(1.dp, Color(0xFF8D35E8), RoundedCornerShape(16.dp))
+                .border(1.dp, Color(0xFF9A35EF), RoundedCornerShape(16.dp))
                 .padding(horizontal = 10.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
-                modifier = Modifier
-                    .size(38.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF261044)),
+                modifier = Modifier.size(42.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF261044)),
                 contentAlignment = Alignment.Center
-            ) {
-                Text("✦", color = Color(0xFFE6B5FF), style = MaterialTheme.typography.titleLarge)
-            }
+            ) { Text("✦", color = Color(0xFFE6B5FF), style = MaterialTheme.typography.titleLarge) }
             Spacer(Modifier.width(8.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
-                Text(accountName, color = Color.White, style = MaterialTheme.typography.titleSmall, maxLines = 1)
-                Text(accountType, color = Color(0xFFD34CFF), style = MaterialTheme.typography.labelSmall, maxLines = 1)
+            Column {
+                Text(accountName, color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                Text(accountType, color = Color(0xFFD34CFF), style = MaterialTheme.typography.labelMedium, maxLines = 1)
             }
         }
-        TextButton(onClick = openGameDirectory) {
-            Icon(
-                painter = painterResource(R.drawable.ic_folder_filled),
-                contentDescription = "Open Game Directory",
-                tint = Color(0xFFDAB7FF),
-                modifier = Modifier.size(20.dp)
-            )
-            Text("GAME DIR", color = Color(0xFFE8D8FF))
+        IconButton(onClick = openGameDirectory) {
+            Icon(painterResource(R.drawable.ic_folder_filled), contentDescription = "Open Game Directory", tint = Color(0xFFEAD8FF), modifier = Modifier.size(24.dp))
         }
-        val uriHandler = LocalUriHandler.current
-        TextButton(onClick = { uriHandler.openUri("https://discord.gg/zFnTvZEu8e") }) {
-            Icon(
-                painter = painterResource(R.drawable.ic_discord_vrx),
-                contentDescription = "Discord",
-                tint = Color.Unspecified,
-                modifier = Modifier.size(21.dp)
-            )
+        IconButton(onClick = { uriHandler.openUri("https://discord.gg/zFnTvZEu8e") }) {
+            Icon(painterResource(R.drawable.ic_settings_filled), contentDescription = "Settings", tint = Color(0xFFF4E9FF), modifier = Modifier.size(27.dp))
         }
     }
 }
