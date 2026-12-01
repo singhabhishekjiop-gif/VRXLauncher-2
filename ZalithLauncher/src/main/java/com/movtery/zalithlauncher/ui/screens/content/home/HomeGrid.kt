@@ -411,7 +411,18 @@ fun HomeGrid(
                             )
                         }
                     }
-                    VrxLandscapeMusicBar()
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(modifier = Modifier.weight(0.62f)) {
+                            VrxLandscapeMusicBar()
+                        }
+                        Box(modifier = Modifier.weight(0.38f)) {
+                            VrxLargePlayButton()
+                        }
+                    }
                 }
             } else {
                 Column(
