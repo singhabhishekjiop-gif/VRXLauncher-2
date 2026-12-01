@@ -225,16 +225,11 @@ fun HomeGrid(
                     1f to Color(0xFF080A13)
                 )
             )
-            drawCircle(
-                color = Color(0xFFBBA6FF).copy(alpha = 0.72f),
-                radius = h * 0.055f,
-                center = Offset(w * 0.79f, h * 0.17f)
-            )
-            drawCircle(
-                color = Color(0xFFEEE8FF).copy(alpha = 0.22f),
-                radius = h * 0.075f,
-                center = Offset(w * 0.79f, h * 0.17f)
-            )
+            // Square Minecraft moon with a soft violet halo.
+            drawCircle(Color(0xFF9C48FF).copy(alpha = 0.20f), h * 0.115f, Offset(w * 0.66f, h * 0.22f))
+            drawRect(Color(0xFFBBA6FF).copy(alpha = 0.18f), Offset(w * 0.625f, h * 0.105f), androidx.compose.ui.geometry.Size(w * 0.105f, h * 0.19f))
+            drawRect(Color(0xFFE9D9FF).copy(alpha = 0.90f), Offset(w * 0.638f, h * 0.12f), androidx.compose.ui.geometry.Size(w * 0.078f, h * 0.15f))
+            drawRect(Color(0xFFFFF7FF).copy(alpha = 0.35f), Offset(w * 0.647f, h * 0.13f), androidx.compose.ui.geometry.Size(w * 0.025f, h * 0.04f))
 
             // Tiny violet stars add depth to the night sky.
             for (i in 0..54) {
@@ -353,6 +348,40 @@ fun HomeGrid(
             ).forEach { point ->
                 drawCircle(Color(0xFFFFA34D).copy(alpha = 0.16f), h * 0.035f, point)
                 drawCircle(Color(0xFFFFB86B).copy(alpha = 0.8f), h * 0.006f, point)
+            }
+
+            // Waterfalls descending from the cliffs into the lake.
+            for (i in 0..2) {
+                val x = w * (0.49f + i * 0.205f)
+                val top = h * (0.53f + (i % 2) * 0.045f)
+                val width = w * 0.018f
+                drawRect(Color(0xFF6C70FF).copy(alpha = 0.28f), Offset(x - width, top), androidx.compose.ui.geometry.Size(width * 2.8f, h * 0.24f))
+                drawRect(Color(0xFFB7B5FF).copy(alpha = 0.48f), Offset(x, top), androidx.compose.ui.geometry.Size(width * 0.52f, h * 0.22f))
+                drawRect(Color(0xFF7C55FF).copy(alpha = 0.25f), Offset(x + width, top + h * 0.025f), androidx.compose.ui.geometry.Size(width * 0.42f, h * 0.19f))
+            }
+
+            // Reflective lake and broken purple light trails.
+            drawRect(
+                brush = Brush.verticalGradient(
+                    0.0f to Color(0xFF17152E),
+                    0.18f to Color(0xFF34205E),
+                    0.55f to Color(0xFF17112F),
+                    1.0f to Color(0xFF090A18),
+                    startY = h * 0.68f,
+                    endY = h
+                ),
+                topLeft = Offset(0f, h * 0.68f),
+                size = androidx.compose.ui.geometry.Size(w, h * 0.32f)
+            )
+            for (i in 0..34) {
+                val x = w * (((i * 29) % 101) / 101f)
+                val y = h * (0.72f + ((i * 17) % 26) / 100f)
+                val lineWidth = w * (0.008f + (i % 4) * 0.003f)
+                drawRect(
+                    color = if (i % 3 == 0) Color(0xFFD45BFF).copy(alpha = 0.38f) else Color(0xFF8E64FF).copy(alpha = 0.22f),
+                    topLeft = Offset(x, y),
+                    size = androidx.compose.ui.geometry.Size(lineWidth, h * 0.0035f)
+                )
             }
 
             // Dark foreground fade keeps launcher cards readable
