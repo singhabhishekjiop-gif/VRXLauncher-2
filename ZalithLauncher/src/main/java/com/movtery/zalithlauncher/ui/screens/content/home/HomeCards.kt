@@ -34,6 +34,11 @@ import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.IconButton
+import androidx.compose.foundation.shape.CircleShape
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.movtery.zalithlauncher.game.account.AccountsManager
+import com.movtery.zalithlauncher.game.account.getAccountTypeName
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -355,6 +360,9 @@ private fun VrxMusicControl() {
 /** Landscape home header matching the VRX reference layout. */
 @Composable
 fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
+    val account by AccountsManager.currentAccountFlow.collectAsStateWithLifecycle()
+    val accountName = account?.username ?: "Add account"
+    val accountType = account?.let { getAccountTypeName(it) } ?: "Local account"
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -371,6 +379,29 @@ fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
         Text("VRX", color = Color.White, style = MaterialTheme.typography.headlineMedium)
         Text("  |  LAUNCHER 2", color = Color(0xFFE8D8FF), style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.weight(1f))
+        Row(
+            modifier = Modifier
+                .clip(RoundedCornerShape(16.dp))
+                .background(Color(0xCC10091F))
+                .border(1.dp, Color(0xFF8D35E8), RoundedCornerShape(16.dp))
+                .padding(horizontal = 10.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(38.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Color(0xFF261044)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("✦", color = Color(0xFFE6B5FF), style = MaterialTheme.typography.titleLarge)
+            }
+            Spacer(Modifier.width(8.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+                Text(accountName, color = Color.White, style = MaterialTheme.typography.titleSmall, maxLines = 1)
+                Text(accountType, color = Color(0xFFD34CFF), style = MaterialTheme.typography.labelSmall, maxLines = 1)
+            }
+        }
         TextButton(onClick = openGameDirectory) {
             Icon(
                 painter = painterResource(R.drawable.ic_folder_filled),
