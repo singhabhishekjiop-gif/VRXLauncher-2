@@ -442,6 +442,7 @@ fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
             Spacer(Modifier.width(8.dp))
             Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text("SKIN", color = Color(0xFFD34CFF), style = MaterialTheme.typography.labelSmall)
+                Text("USERNAME", color = Color(0xFFBDA8D6), style = MaterialTheme.typography.labelSmall)
                 Text(accountName, color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1)
                 Text(accountType, color = Color(0xFFD34CFF), style = MaterialTheme.typography.labelSmall, maxLines = 1)
             }
