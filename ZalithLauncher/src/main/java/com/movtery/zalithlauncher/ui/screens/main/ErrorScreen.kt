@@ -51,6 +51,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -163,7 +164,7 @@ private fun ErrorScreenLandscape(
             }
         },
         modifier = Modifier.fillMaxSize(),
-        containerColor = backgroundColor(),
+        containerColor = Color(0xFF10091D),
         contentColor = onBackgroundColor(),
         contentWindowInsets = if (LauncherSettings.launcherFullScreen.state) {
             WindowInsets()
