@@ -350,3 +350,80 @@ private fun VrxMusicControl() {
         }
     }
 }
+
+
+/** Landscape home header matching the VRX reference layout. */
+@Composable
+fun VrxLandscapeHeader() {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 10.dp, vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            modifier = Modifier.size(42.dp),
+            painter = painterResource(R.drawable.ic_launcher_foreground),
+            contentDescription = "VRX",
+            tint = Color.Unspecified
+        )
+        Spacer(Modifier.width(8.dp))
+        Text("VRX", color = Color.White, style = MaterialTheme.typography.headlineMedium)
+        Text("  |  LAUNCHER 2", color = Color(0xFFE8D8FF), style = MaterialTheme.typography.titleLarge)
+        Spacer(Modifier.weight(1f))
+        Text("VRX", color = Color(0xFFCE7CFF), style = MaterialTheme.typography.labelLarge)
+    }
+}
+
+/** Update panel based on the supplied VRX Launcher reference. */
+@Composable
+fun VrxUpdatePanel() {
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(Brush.verticalGradient(listOf(Color(0xE6100B22), Color(0xD90A0718))))
+            .border(1.dp, Color(0xFF9E35FF), shape)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("◆", color = Color(0xFFD43CFF), style = MaterialTheme.typography.titleLarge)
+            Spacer(Modifier.width(8.dp))
+            Text(
+                "VRX Launcher 2",
+                color = Color.White,
+                style = MaterialTheme.typography.titleLarge
+            )
+            Spacer(Modifier.weight(1f))
+            Text("UPDATE", color = Color(0xFFCE54FF), style = MaterialTheme.typography.labelLarge)
+        }
+        Text(
+            "What's new:",
+            color = Color(0xFFD34CFF),
+            style = MaterialTheme.typography.titleMedium
+        )
+        Text(
+            "• Improved launcher interface\n• Minecraft version cards\n• Music player and game directory access",
+            color = Color(0xFFF0E9FF),
+            style = MaterialTheme.typography.bodyMedium
+        )
+        Button(
+            onClick = { },
+            shape = RoundedCornerShape(12.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFF321052),
+                contentColor = Color.White
+            )
+        ) {
+            Text("Versions  ›")
+        }
+    }
+}
+
+/** Compact bottom music strip for landscape mode. */
+@Composable
+fun VrxLandscapeMusicBar() {
+    VrxMusicControl()
+}
