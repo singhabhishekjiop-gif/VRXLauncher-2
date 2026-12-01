@@ -404,20 +404,20 @@ fun HomeGrid(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                        .padding(start = 26.dp, end = 24.dp, top = 12.dp, bottom = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     VrxLandscapeHeader(openGameDirectory)
                     Row(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(18.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Box(
                             modifier = Modifier
-                                .weight(0.58f)
+                                .weight(0.59f)
                                 .fillMaxHeight(),
                             contentAlignment = Alignment.Center
                         ) {
@@ -425,24 +425,34 @@ fun HomeGrid(
                         }
                         Box(
                             modifier = Modifier
-                                .weight(0.42f)
+                                .weight(0.41f)
                                 .fillMaxHeight()
+                                .clip(RoundedCornerShape(26.dp))
+                                .background(Color(0x99100920))
+                                .border(
+                                    width = 1.5.dp,
+                                    brush = Brush.linearGradient(
+                                        listOf(Color(0xFFB94CFF), Color(0xFF6C2AC1), Color(0xFF39205F))
+                                    ),
+                                    shape = RoundedCornerShape(26.dp)
+                                )
+                                .padding(horizontal = 8.dp, vertical = 8.dp)
                         ) {
                             CardGrid(
                                 state = state,
-                                containerColor = cardColor(),
-                                contentColor = onCardColor(),
+                                containerColor = Color.Transparent,
+                                contentColor = Color.White,
                                 cardBackground = { base ->
                                     base
                                         .backgroundGlass(
                                             blur = LauncherSettings.backgroundBlur.state,
-                                            color = Color(0xD90D071D),
+                                            color = Color(0xB50D071D),
                                             enabled = true
                                         )
                                         .border(
-                                            width = 1.2.dp,
+                                            width = 1.dp,
                                             brush = Brush.linearGradient(
-                                                listOf(Color(0xFFE04BFF), Color(0xFF7425C5), Color(0xFF32105D))
+                                                listOf(Color(0xFF9D43E8), Color(0xFF51218E))
                                             ),
                                             shape = RoundedCornerShape(18.dp)
                                         )
@@ -453,21 +463,21 @@ fun HomeGrid(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 2.dp, vertical = 2.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            .padding(horizontal = 0.dp, vertical = 1.dp),
+                        horizontalArrangement = Arrangement.spacedBy(24.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Box(
                             modifier = Modifier
-                                .weight(0.62f)
-                                .padding(vertical = 2.dp)
+                                .weight(0.61f)
+                                .padding(vertical = 1.dp)
                         ) {
                             VrxLandscapeMusicBar()
                         }
                         Box(
                             modifier = Modifier
-                                .weight(0.38f)
-                                .padding(vertical = 2.dp)
+                                .weight(0.39f)
+                                .padding(vertical = 1.dp)
                         ) {
                             VrxLargePlayButton()
                         }
