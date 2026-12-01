@@ -462,45 +462,6 @@ fun HomeGrid(
                         }
                     )
                 }
-            } else {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(scrollState)
-                        .padding(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    if (systemCards.isNotEmpty()) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = 6.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            systemCards.forEach { systemCard ->
-                                key(systemCard.id) {
-                                    Box(modifier = Modifier.padding(horizontal = 6.dp)) {
-                                        systemCard.content()
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    CardGrid(
-                        state = state,
-                        containerColor = cardColor(),
-                        contentColor = onCardColor(),
-                        cardBackground = { base ->
-                            base.backgroundGlass(
-                                blur = LauncherSettings.backgroundBlur.state,
-                                color = cardColor(),
-                                enabled = true
-                            )
-                        }
-                    )
-                }
-            }
         }
 
         CardGridAutoScroll(
