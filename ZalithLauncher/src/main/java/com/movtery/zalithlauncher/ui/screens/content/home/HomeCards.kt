@@ -196,7 +196,7 @@ private fun VrxMusicControl() {
         mutableStateOf(preferences.getStringSet("music_uris", emptySet())?.toList() ?: emptyList())
     }
     var playbackMessage by remember {
-        mutableStateOf(if (selectedTracks.size >= 2) "Alfaaz • Barsaat ready" else "Select your Alfaaz & Barsaat audio files")
+        mutableStateOf(if (selectedTracks.size >= 2) "Music ready" else "Select audio files")
     }
 
     val chooseSongs = rememberLauncherForActivityResult(
@@ -285,7 +285,7 @@ private fun VrxMusicControl() {
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Text(
-                text = "ALFAAZ",
+                text = "MUSIC",
                 style = MaterialTheme.typography.titleSmall,
                 color = Color(0xFFE9DDFF)
             )
