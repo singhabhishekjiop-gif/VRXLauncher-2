@@ -218,7 +218,7 @@ private fun VrxMusicControl() {
             preferences.edit().putStringSet("music_uris", selectedTracks.toSet()).apply()
             trackIndex = 0
             playbackMessage = if (selectedTracks.size >= 2) {
-                "Alfaaz • Barsaat ready"
+                "Music ready"
             } else {
                 "1 song selected"
             }
@@ -294,10 +294,35 @@ private fun VrxMusicControl() {
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFFB8B2C7)
             )
-            TextButton(
-                onClick = { chooseSongs.launch(arrayOf("audio/mpeg", "audio/*")) }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                Text("CHOOSE SONGS")
+                TextButton(
+                    enabled = selectedTracks.isNotEmpty(),
+                    onClick = {
+                        if (selectedTracks.isNotEmpty()) {
+                            trackIndex = (trackIndex - 1 + selectedTracks.size) % selectedTracks.size
+                        }
+                    }
+                ) { Text("PREV") }
+                TextButton(
+                    onClick = {
+                        musicEnabled = !musicEnabled
+                        preferences.edit().putBoolean("music_enabled", musicEnabled).apply()
+                    }
+                ) { Text(if (musicEnabled) "PAUSE" else "PLAY") }
+                TextButton(
+                    enabled = selectedTracks.isNotEmpty(),
+                    onClick = {
+                        if (selectedTracks.isNotEmpty()) {
+                            trackIndex = (trackIndex + 1) % selectedTracks.size
+                        }
+                    }
+                ) { Text("NEXT") }
+                TextButton(
+                    onClick = { chooseSongs.launch(arrayOf("audio/mpeg", "audio/*")) }
+                ) { Text("CHOOSE") }
             }
         }
         Text(
