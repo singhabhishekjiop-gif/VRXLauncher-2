@@ -582,9 +582,10 @@ fun VrxLargePlayButton() {
                 color = Color.White
             )
             Text(
-                if (version == null) "No version selected" else "Selected version",
+                if (version == null) "No version selected" else version.getVersionName(),
                 style = MaterialTheme.typography.labelSmall,
-                color = Color(0xFFE8C7FF)
+                color = Color(0xFFE8C7FF),
+                maxLines = 1
             )
         }
         Text(
