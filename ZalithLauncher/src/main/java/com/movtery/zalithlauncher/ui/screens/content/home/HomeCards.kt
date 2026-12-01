@@ -189,6 +189,8 @@ object HomeCards {
             }
         }
 
+}
+
 @Composable
 private fun VrxMusicControl() {
     val context = LocalContext.current
