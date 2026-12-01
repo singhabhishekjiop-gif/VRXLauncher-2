@@ -394,7 +394,7 @@ fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
         ).forEach { (icon, label, highlighted) ->
             Column(
                 modifier = Modifier
-                    .size(width = 72.dp, height = 58.dp)
+                    .size(width = 62.dp, height = 54.dp)
                     .clip(RoundedCornerShape(15.dp))
                     .background(
                         Brush.verticalGradient(
@@ -452,21 +452,7 @@ fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
         IconButton(onClick = openGameDirectory) {
             Icon(painterResource(R.drawable.ic_folder_filled), contentDescription = "Open Game Directory", tint = Color(0xFFEAD8FF), modifier = Modifier.size(24.dp))
         }
-        Box(
-            modifier = Modifier
-                .size(54.dp)
-                .clip(RoundedCornerShape(15.dp))
-                .background(Color(0xB5100A24))
-                .border(1.dp, Color(0xFF7927C8), RoundedCornerShape(15.dp)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_settings_filled),
-                contentDescription = "Settings",
-                tint = Color(0xFFF4E9FF),
-                modifier = Modifier.size(30.dp)
-            )
-        }
+
     }
 }
 
