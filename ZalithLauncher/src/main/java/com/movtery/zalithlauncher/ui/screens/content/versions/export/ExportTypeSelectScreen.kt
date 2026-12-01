@@ -75,7 +75,11 @@ fun ExportTypeSelectScreen(
             isVisible = isVisible,
             modifier = Modifier
                 .fillMaxSize()
-                .background(Brush.verticalGradient(listOf(Color(0xFF10091D), Color(0xFF151020), Color(0xFF0B0B13))),
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color(0xFF10091D), Color(0xFF151020), Color(0xFF0B0B13))
+                    )
+                ),
             contentPadding = PaddingValues(all = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
