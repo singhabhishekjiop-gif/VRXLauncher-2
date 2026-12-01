@@ -343,7 +343,7 @@ fun HomeGrid(
                 ) {
                     Column(
                         modifier = Modifier
-                            .weight(0.43f)
+                            .weight(0.38f)
                             .fillMaxHeight()
                             .verticalScroll(scrollState),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -359,7 +359,7 @@ fun HomeGrid(
                     }
                     Box(
                         modifier = Modifier
-                            .weight(0.57f)
+                            .weight(0.62f)
                             .fillMaxHeight()
                     ) {
                         CardGrid(
