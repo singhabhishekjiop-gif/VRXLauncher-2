@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -542,36 +543,58 @@ fun VrxLandscapeMusicBar() {
 fun VrxLargePlayButton() {
     val version = VersionsManager.currentVersion.value
     val launch = LocalHomeCardLauncher.current
+    val shape = RoundedCornerShape(24.dp)
+
     Button(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, Color(0xFFE36BFF), RoundedCornerShape(28.dp)),
+            .height(76.dp)
+            .border(
+                width = 2.dp,
+                brush = Brush.horizontalGradient(
+                    listOf(Color(0xFFFFB7FF), Color(0xFFE04BFF), Color(0xFF8B35FF))
+                ),
+                shape = shape
+            ),
         enabled = version != null,
         onClick = { version?.let(launch) },
-        shape = RoundedCornerShape(28.dp),
+        shape = shape,
         colors = ButtonDefaults.buttonColors(
-            containerColor = Color(0xFF5A0DB6),
+            containerColor = Color(0xFF6414B8),
             contentColor = Color.White,
             disabledContainerColor = Color(0xFF24152F),
             disabledContentColor = Color(0xFFAAA0B5)
         ),
+        elevation = ButtonDefaults.buttonElevation(
+            defaultElevation = 8.dp,
+            pressedElevation = 2.dp,
+            disabledElevation = 0.dp
+        ),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            horizontal = 20.dp,
-            vertical = 13.dp
+            horizontal = 18.dp,
+            vertical = 8.dp
         )
     ) {
         Column(
             modifier = Modifier.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+            verticalArrangement = Arrangement.spacedBy(1.dp)
         ) {
-            Text("▶  PLAY", style = MaterialTheme.typography.headlineSmall)
+            Text(
+                "▶  PLAY",
+                style = MaterialTheme.typography.headlineSmall,
+                color = Color.White
+            )
             Text(
                 if (version == null) "No version selected" else "Selected version",
                 style = MaterialTheme.typography.labelSmall,
-                color = Color(0xFFE0B7FF)
+                color = Color(0xFFE8C7FF)
             )
         }
-        Text("›", style = MaterialTheme.typography.headlineLarge, color = Color.White)
+        Text(
+            "›",
+            style = MaterialTheme.typography.headlineLarge,
+            color = Color(0xFFFFD9FF)
+        )
     }
 }
