@@ -173,14 +173,23 @@ fun LauncherScreen(
             val parentWidthPx = constraints.maxWidth.toFloat()
             dragState.parentWidthPx = parentWidthPx
             dragState.outerPaddingPx = with(LocalDensity.current) { ActionMenuOuterPadding.toPx() }
-            dragState.menuSpanPx = parentWidthPx * (ActionMenuWeight / (ActionMenuWeight + ContentWeight))
+            val isPortrait = maxHeight > maxWidth
+            dragState.menuSpanPx = if (isPortrait) {
+                parentWidthPx
+            } else {
+                parentWidthPx * (ActionMenuWeight / (ActionMenuWeight + ContentWeight))
+            }
 
             //拖拽期间以预览侧为准
             val effectiveSide = dragState.previewSide ?: dockedSide
 
-            //卡片尺寸与停泊槽内容区保持一致
-            val cardWidth = maxWidth * (ActionMenuWeight / (ActionMenuWeight + ContentWeight)) - ActionMenuOuterPadding
-            val cardHeight = maxHeight - ActionMenuOuterPadding * 2
+            //竖屏采用底部控制坞，横屏保留侧边控制坞
+            val cardWidth = if (isPortrait) {
+                maxWidth - ActionMenuOuterPadding * 2
+            } else {
+                maxWidth * (ActionMenuWeight / (ActionMenuWeight + ContentWeight)) - ActionMenuOuterPadding
+            }
+            val cardHeight = if (isPortrait) 148.dp else maxHeight - ActionMenuOuterPadding * 2
 
             val toAccountManageScreen: () -> Unit = {
                 backStackViewModel.mainScreen.navigateTo(
@@ -199,13 +208,8 @@ fun LauncherScreen(
                 }
             }
 
-            // 内容区域
-            Row(modifier = Modifier.fillMaxSize()) {
-                // ActionMenu 对接到了 Start，留出空位
-                if (dockedSide == ActionMenuSide.START) {
-                    Spacer(modifier = Modifier.weight(ActionMenuWeight))
-                }
-
+            // 内容区域：竖屏使用完整宽度，横屏为侧边控制坞预留空间
+            if (isPortrait) {
                 CompositionLocalProvider(
                     LocalUriHandler provides object : UriHandler {
                         override fun openUri(uri: String) {
@@ -215,41 +219,73 @@ fun LauncherScreen(
                 ) {
                     ContentMenu(
                         modifier = Modifier
+                            .fillMaxSize()
                             .guideNode(
                                 key = GuideKeys.Main.Step.CardTip,
                                 holeShape = RectangleShape
-                            )
-                            .weight(ContentWeight)
-                            .offset { IntOffset(x = dragState.previewShift.value.roundToInt(), y = 0) },
+                            ),
                         isVisible = isVisible,
-                        onLaunchGame = { version ->
-                            onLaunchGame(version)
-                        },
+                        onLaunchGame = onLaunchGame,
                         onQuickPlayServer = onQuickPlayServer,
                         onOpenVersionSettings = navigateToVersions,
                         openGameDirectory = openGameDirectory
                     )
                 }
+            } else {
+                Row(modifier = Modifier.fillMaxSize()) {
+                    if (dockedSide == ActionMenuSide.START) {
+                        Spacer(modifier = Modifier.weight(ActionMenuWeight))
+                    }
 
-                // ActionMenu 对接到了 End，留出空位
-                if (dockedSide == ActionMenuSide.END) {
-                    Spacer(modifier = Modifier.weight(ActionMenuWeight))
+                    CompositionLocalProvider(
+                        LocalUriHandler provides object : UriHandler {
+                            override fun openUri(uri: String) {
+                                onOpenLink(uri)
+                            }
+                        }
+                    ) {
+                        ContentMenu(
+                            modifier = Modifier
+                                .guideNode(
+                                    key = GuideKeys.Main.Step.CardTip,
+                                    holeShape = RectangleShape
+                                )
+                                .weight(ContentWeight)
+                                .offset { IntOffset(x = dragState.previewShift.value.roundToInt(), y = 0) },
+                            isVisible = isVisible,
+                            onLaunchGame = onLaunchGame,
+                            onQuickPlayServer = onQuickPlayServer,
+                            onOpenVersionSettings = navigateToVersions,
+                            openGameDirectory = openGameDirectory
+                        )
+                    }
+
+                    if (dockedSide == ActionMenuSide.END) {
+                        Spacer(modifier = Modifier.weight(ActionMenuWeight))
+                    }
                 }
             }
 
             CompositionLocalProvider(LocalActionMenuDrag provides dragState) {
                 Box(
-                    modifier = Modifier
-                        .offset {
-                            val translation = if (dragState.floating) {
-                                dragState.cardPosition
-                            } else {
-                                dragState.landingOf(effectiveSide) + dragState.settleOffset.value
+                    modifier = if (isPortrait) {
+                        Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(bottom = ActionMenuOuterPadding)
+                            .size(cardWidth, cardHeight)
+                    } else {
+                        Modifier
+                            .offset {
+                                val translation = if (dragState.floating) {
+                                    dragState.cardPosition
+                                } else {
+                                    dragState.landingOf(effectiveSide) + dragState.settleOffset.value
+                                }
+                                val x = if (isRtl) parentWidthPx - cardWidth.toPx() - translation.x else translation.x
+                                IntOffset(x.roundToInt(), translation.y.roundToInt())
                             }
-                            val x = if (isRtl) parentWidthPx - cardWidth.toPx() - translation.x else translation.x
-                            IntOffset(x.roundToInt(), translation.y.roundToInt())
-                        }
-                        .size(cardWidth, cardHeight)
+                            .size(cardWidth, cardHeight)
+                    }
                 ) {
                     ActionMenu(
                         modifier = Modifier.fillMaxSize(),
