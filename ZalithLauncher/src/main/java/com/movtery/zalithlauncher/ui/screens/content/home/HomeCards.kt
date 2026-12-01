@@ -193,6 +193,113 @@ object HomeCards {
 }
 
 @Composable
+fun VrxPortraitHeader(openGameDirectory: () -> Unit) {
+    val uriHandler = LocalUriHandler.current
+    val shape = RoundedCornerShape(18.dp)
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(
+                Brush.horizontalGradient(
+                    listOf(Color(0xF01D1035), Color(0xED100B22), Color(0xF01B0C2E))
+                )
+            )
+            .border(1.dp, Color(0xFF9D43E8).copy(alpha = 0.8f), shape)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_launcher_foreground),
+            contentDescription = "VRX Launcher logo",
+            tint = Color.Unspecified,
+            modifier = Modifier.size(46.dp)
+        )
+        Spacer(Modifier.width(9.dp))
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Text(
+                "VRX LAUNCHER 2",
+                color = Color.White,
+                style = MaterialTheme.typography.titleLarge,
+                maxLines = 1
+            )
+            Text(
+                "MINECRAFT JAVA EDITION",
+                color = Color(0xFFC69BFF),
+                style = MaterialTheme.typography.labelSmall,
+                maxLines = 1
+            )
+        }
+        IconButton(onClick = { uriHandler.openUri("https://discord.gg/zFnTvZEu8e") }) {
+            Icon(
+                painter = painterResource(R.drawable.ic_discord_vrx),
+                contentDescription = "Discord",
+                tint = Color(0xFFEAD8FF),
+                modifier = Modifier.size(23.dp)
+            )
+        }
+        IconButton(onClick = openGameDirectory) {
+            Icon(
+                painter = painterResource(R.drawable.ic_folder_filled),
+                contentDescription = "Open Game Directory",
+                tint = Color(0xFFEAD8FF),
+                modifier = Modifier.size(23.dp)
+            )
+        }
+    }
+}
+
+@Composable
+fun VrxPortraitQuickActions() {
+    val items = listOf(
+        Triple(R.drawable.img_minecraft, "MINECRAFT", true),
+        Triple(R.drawable.ic_videogame_asset_outlined, "GAMEPAD", false),
+        Triple(R.drawable.ic_group_filled, "PLAYERS", false)
+    )
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        items.forEach { (icon, label, selected) ->
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(
+                        Brush.verticalGradient(
+                            if (selected) listOf(Color(0xFF391465), Color(0xE9140B28))
+                            else listOf(Color(0xD51A1230), Color(0xC90D0B1C))
+                        )
+                    )
+                    .border(
+                        1.dp,
+                        if (selected) Color(0xFFD45BFF) else Color(0xFF7135A8),
+                        RoundedCornerShape(14.dp)
+                    )
+                    .padding(vertical = 9.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Icon(
+                    painter = painterResource(icon),
+                    contentDescription = label,
+                    tint = Color(0xFFF1E6FF),
+                    modifier = Modifier.size(23.dp)
+                )
+                Text(
+                    label,
+                    color = Color(0xFFE8D8FF),
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun VrxMusicControl() {
     val context = LocalContext.current
     val preferences = remember(context) {
