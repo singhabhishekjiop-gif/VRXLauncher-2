@@ -409,56 +409,19 @@ fun HomeGrid(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     VrxLandscapeHeader(openGameDirectory)
-                    Row(
+                    Box(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(18.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                        contentAlignment = Alignment.CenterStart
                     ) {
                         Box(
                             modifier = Modifier
-                                .weight(0.59f)
+                                .fillMaxWidth(0.62f)
                                 .fillMaxHeight(),
                             contentAlignment = Alignment.Center
                         ) {
                             VrxUpdatePanel()
-                        }
-                        Box(
-                            modifier = Modifier
-                                .weight(0.41f)
-                                .fillMaxHeight()
-                                .clip(RoundedCornerShape(26.dp))
-                                .background(Color(0x99100920))
-                                .border(
-                                    width = 1.5.dp,
-                                    brush = Brush.linearGradient(
-                                        listOf(Color(0xFFB94CFF), Color(0xFF6C2AC1), Color(0xFF39205F))
-                                    ),
-                                    shape = RoundedCornerShape(26.dp)
-                                )
-                                .padding(horizontal = 8.dp, vertical = 8.dp)
-                        ) {
-                            CardGrid(
-                                state = state,
-                                containerColor = Color.Transparent,
-                                contentColor = Color.White,
-                                cardBackground = { base ->
-                                    base
-                                        .backgroundGlass(
-                                            blur = LauncherSettings.backgroundBlur.state,
-                                            color = Color(0xB50D071D),
-                                            enabled = true
-                                        )
-                                        .border(
-                                            width = 1.dp,
-                                            brush = Brush.linearGradient(
-                                                listOf(Color(0xFF9D43E8), Color(0xFF51218E))
-                                            ),
-                                            shape = RoundedCornerShape(18.dp)
-                                        )
-                                }
-                            )
                         }
                     }
                     Row(
