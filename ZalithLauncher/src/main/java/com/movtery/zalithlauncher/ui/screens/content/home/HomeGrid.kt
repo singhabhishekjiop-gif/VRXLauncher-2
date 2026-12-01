@@ -290,6 +290,42 @@ fun HomeGrid(
             drawRect(Color(0xFF9D4DFF).copy(alpha = 0.75f), Offset(w * 0.774f, h * 0.49f), androidx.compose.ui.geometry.Size(w * 0.018f, h * 0.07f))
             drawCircle(Color(0xFF9A45FF).copy(alpha = 0.16f), h * 0.09f, Offset(w * 0.78f, h * 0.52f))
 
+            // Purple dragon silhouette flying above the fortress.
+            val dragonBody = Color(0xFF090817)
+            val dragon = Path().apply {
+                moveTo(w * 0.79f, h * 0.31f)
+                lineTo(w * 0.84f, h * 0.27f)
+                lineTo(w * 0.91f, h * 0.29f)
+                lineTo(w * 0.96f, h * 0.25f)
+                lineTo(w * 0.99f, h * 0.28f)
+                lineTo(w * 0.94f, h * 0.33f)
+                lineTo(w * 0.88f, h * 0.34f)
+                lineTo(w * 0.84f, h * 0.39f)
+                lineTo(w * 0.80f, h * 0.37f)
+                close()
+            }
+            drawPath(dragon, dragonBody)
+            val wing = Path().apply {
+                moveTo(w * 0.86f, h * 0.30f)
+                lineTo(w * 0.83f, h * 0.17f)
+                lineTo(w * 0.91f, h * 0.23f)
+                lineTo(w * 0.96f, h * 0.18f)
+                lineTo(w * 0.94f, h * 0.30f)
+                lineTo(w * 0.90f, h * 0.33f)
+                close()
+            }
+            drawPath(wing, Color(0xFF0A0819))
+            val tail = Path().apply {
+                moveTo(w * 0.80f, h * 0.35f)
+                lineTo(w * 0.75f, h * 0.39f)
+                lineTo(w * 0.72f, h * 0.37f)
+                lineTo(w * 0.77f, h * 0.34f)
+                close()
+            }
+            drawPath(tail, dragonBody)
+            drawCircle(Color(0xFFE34BFF), h * 0.004f, Offset(w * 0.965f, h * 0.285f))
+            drawCircle(Color(0xFFB34DFF).copy(alpha = 0.25f), h * 0.025f, Offset(w * 0.965f, h * 0.285f))
+
             // Forest silhouettes
             for (i in 0..11) {
                 val x = w * (i / 11f)
