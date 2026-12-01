@@ -409,16 +409,6 @@ fun VrxUpdatePanel() {
             color = Color(0xFFF0E9FF),
             style = MaterialTheme.typography.bodyMedium
         )
-        Button(
-            onClick = { },
-            shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFF321052),
-                contentColor = Color.White
-            )
-        ) {
-            Text("Versions  ›")
-        }
     }
 }
 
