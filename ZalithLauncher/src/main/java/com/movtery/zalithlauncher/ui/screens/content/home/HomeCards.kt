@@ -388,29 +388,31 @@ fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
         Text("| LAUNCHER 2", color = Color(0xFFF1E8FF), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.width(8.dp))
         listOf(
-            R.drawable.ic_sports_esports_filled to "Game",
-            R.drawable.ic_videogame_asset_outlined to "Controls",
-            R.drawable.ic_group_filled to "Players"
-        ).forEach { (icon, label) ->
+            Triple(R.drawable.img_minecraft, "Minecraft", true),
+            Triple(R.drawable.ic_videogame_asset_outlined, "Gamepad", false),
+            Triple(R.drawable.ic_group_filled, "Players", false)
+        ).forEach { (icon, label, highlighted) ->
             Column(
                 modifier = Modifier
-                    .size(width = 58.dp, height = 54.dp)
+                    .size(width = 72.dp, height = 58.dp)
                     .clip(RoundedCornerShape(15.dp))
-                     .background(
+                    .background(
                         Brush.verticalGradient(
-                            if (label == "Game") listOf(Color(0xFF32105D), Color(0xCC130A28))
+                            if (highlighted) listOf(Color(0xFF32105D), Color(0xCC130A28))
                             else listOf(Color(0xB5100A24), Color(0x99100A24))
                         )
                     )
                     .border(
-                        if (label == "Game") 1.8.dp else 1.dp,
-                        if (label == "Game") Color(0xFFD44CFF) else Color(0xFF7927C8),
+                        if (highlighted) 1.8.dp else 1.dp,
+                        if (highlighted) Color(0xFFD44CFF) else Color(0xFF7927C8),
                         RoundedCornerShape(15.dp)
-                    ),
+                    )
+                    .padding(vertical = 5.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+                verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically)
             ) {
-                Icon(painterResource(icon), contentDescription = label, tint = Color(0xFFF4E9FF), modifier = Modifier.size(25.dp))
+                Icon(painterResource(icon), contentDescription = label, tint = Color(0xFFF4E9FF), modifier = Modifier.size(23.dp))
+                Text(label, color = Color(0xFFEDE1FF), style = MaterialTheme.typography.labelSmall, maxLines = 1)
             }
         }
         Spacer(Modifier.weight(1f))
@@ -430,16 +432,22 @@ fun VrxLandscapeHeader(openGameDirectory: () -> Unit) {
                     .border(1.dp, Color(0xFFB43DFF), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("▪ ▪", color = Color(0xFFE95BFF), style = MaterialTheme.typography.labelSmall)
-                    Text("▰", color = Color(0xFFB84BFF), style = MaterialTheme.typography.titleMedium)
-                }
+                Icon(
+                    painter = painterResource(R.drawable.ic_person_filled),
+                    contentDescription = "Skin",
+                    tint = Color(0xFFE7C4FF),
+                    modifier = Modifier.size(29.dp)
+                )
             }
             Spacer(Modifier.width(8.dp))
-            Column {
+            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                Text("SKIN", color = Color(0xFFD34CFF), style = MaterialTheme.typography.labelSmall)
                 Text(accountName, color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1)
-                Text(accountType, color = Color(0xFFD34CFF), style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                Text(accountType, color = Color(0xFFD34CFF), style = MaterialTheme.typography.labelSmall, maxLines = 1)
             }
+        }
+        IconButton(onClick = { uriHandler.openUri("https://discord.gg/zFnTvZEu8e") }) {
+            Icon(painterResource(R.drawable.ic_discord_vrx), contentDescription = "Discord", tint = Color(0xFFEAD8FF), modifier = Modifier.size(24.dp))
         }
         IconButton(onClick = openGameDirectory) {
             Icon(painterResource(R.drawable.ic_folder_filled), contentDescription = "Open Game Directory", tint = Color(0xFFEAD8FF), modifier = Modifier.size(24.dp))
@@ -481,16 +489,15 @@ fun VrxUpdatePanel() {
             Text("📢", style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.width(10.dp))
             Text(
-                "VRX Launcher 2.3.0 is now available",
+                "VRX LAUNCHER UPDATE",
                 color = Color.White,
                 style = MaterialTheme.typography.titleLarge,
                 maxLines = 1
             )
             Spacer(Modifier.weight(1f))
-            Text("8 / 11 / 2026", color = Color(0xFFD34CFF), style = MaterialTheme.typography.labelLarge)
         }
         Text(
-            "This update adds PresenceX integration and improves compatibility with mods, microphones and Minecraft 26.3.",
+            "Launcher updates and improvements for your Minecraft experience.",
             color = Color(0xFFF0E9FF),
             style = MaterialTheme.typography.bodyLarge
         )
@@ -498,13 +505,12 @@ fun VrxUpdatePanel() {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("★", color = Color(0xFFD34CFF), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.width(8.dp))
-            Text("What's new:", color = Color(0xFFD34CFF), style = MaterialTheme.typography.titleLarge)
+            Text("UPDATE", color = Color(0xFFD34CFF), style = MaterialTheme.typography.titleLarge)
         }
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
             listOf(
-                "New PresenceX integration to show your Minecraft activity on Discord.",
-                "Sharing world names and server addresses is optional.",
-                "New keyboard, mouse and controller settings, supports many controllers."
+                "Check the latest launcher version.",
+                "Keep your game files and settings ready."
             ).forEach { item ->
                 Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("◆", color = Color(0xFFD34CFF), style = MaterialTheme.typography.bodyMedium)
