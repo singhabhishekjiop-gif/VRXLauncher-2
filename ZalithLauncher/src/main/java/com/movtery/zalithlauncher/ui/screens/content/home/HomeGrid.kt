@@ -24,6 +24,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -431,11 +433,19 @@ fun HomeGrid(
                                 containerColor = cardColor(),
                                 contentColor = onCardColor(),
                                 cardBackground = { base ->
-                                    base.backgroundGlass(
-                                        blur = LauncherSettings.backgroundBlur.state,
-                                        color = cardColor(),
-                                        enabled = true
-                                    )
+                                    base
+                                        .backgroundGlass(
+                                            blur = LauncherSettings.backgroundBlur.state,
+                                            color = Color(0xD90D071D),
+                                            enabled = true
+                                        )
+                                        .border(
+                                            width = 1.2.dp,
+                                            brush = Brush.linearGradient(
+                                                listOf(Color(0xFFE04BFF), Color(0xFF7425C5), Color(0xFF32105D))
+                                            ),
+                                            shape = RoundedCornerShape(18.dp)
+                                        )
                                 }
                             )
                         }
