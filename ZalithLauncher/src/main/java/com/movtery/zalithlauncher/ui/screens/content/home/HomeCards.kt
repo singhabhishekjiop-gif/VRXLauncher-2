@@ -261,7 +261,7 @@ private fun VrxMusicControl() {
         }
     }
 
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
@@ -271,71 +271,82 @@ private fun VrxMusicControl() {
                 )
             )
             .border(1.dp, Color(0xFF9B4DDF).copy(alpha = 0.55f), RoundedCornerShape(18.dp))
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_music_note),
-            contentDescription = "Music",
-            tint = Color(0xFFD78AFF),
-            modifier = Modifier.size(30.dp).padding(end = 5.dp)
-        )
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = "MUSIC",
-                style = MaterialTheme.typography.titleSmall,
-                color = Color(0xFFE9DDFF)
+            Icon(
+                painter = painterResource(R.drawable.ic_music_note),
+                contentDescription = "Music",
+                tint = Color(0xFFD78AFF),
+                modifier = Modifier.size(28.dp).padding(end = 5.dp)
             )
-            Text(
-                text = playbackMessage,
-                style = MaterialTheme.typography.bodySmall,
-                color = Color(0xFFB8B2C7)
-            )
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(2.dp)
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(1.dp)
             ) {
-                TextButton(
-                    enabled = selectedTracks.isNotEmpty(),
-                    onClick = {
-                        if (selectedTracks.isNotEmpty()) {
-                            trackIndex = (trackIndex - 1 + selectedTracks.size) % selectedTracks.size
-                        }
-                    }
-                ) { Text("PREV") }
-                TextButton(
-                    onClick = {
-                        musicEnabled = !musicEnabled
-                        preferences.edit().putBoolean("music_enabled", musicEnabled).apply()
-                    }
-                ) { Text(if (musicEnabled) "PAUSE" else "PLAY") }
-                TextButton(
-                    enabled = selectedTracks.isNotEmpty(),
-                    onClick = {
-                        if (selectedTracks.isNotEmpty()) {
-                            trackIndex = (trackIndex + 1) % selectedTracks.size
-                        }
-                    }
-                ) { Text("NEXT") }
-                TextButton(
-                    onClick = { chooseSongs.launch(arrayOf("audio/mpeg", "audio/*")) }
-                ) { Text("CHOOSE") }
+                Text(
+                    text = "MUSIC",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = Color(0xFFE9DDFF)
+                )
+                Text(
+                    text = playbackMessage,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFFB8B2C7),
+                    maxLines = 1
+                )
             }
+            Text(
+                text = if (musicEnabled) "ON" else "OFF",
+                style = MaterialTheme.typography.labelMedium,
+                color = if (musicEnabled) Color(0xFFB99AFF) else Color(0xFFAAA5B5)
+            )
+            Switch(
+                checked = musicEnabled,
+                onCheckedChange = { enabled ->
+                    musicEnabled = enabled
+                    preferences.edit().putBoolean("music_enabled", enabled).apply()
+                }
+            )
         }
-        Text(
-            text = if (musicEnabled) "ON" else "OFF",
-            style = MaterialTheme.typography.labelMedium,
-            color = if (musicEnabled) Color(0xFFB99AFF) else Color(0xFFAAA5B5)
-        )
-        Switch(
-            checked = musicEnabled,
-            onCheckedChange = { enabled ->
-                musicEnabled = enabled
-                preferences.edit().putBoolean("music_enabled", enabled).apply()
-            }
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TextButton(
+                modifier = Modifier.weight(1f),
+                enabled = selectedTracks.isNotEmpty(),
+                onClick = {
+                    if (selectedTracks.isNotEmpty()) {
+                        trackIndex = (trackIndex - 1 + selectedTracks.size) % selectedTracks.size
+                    }
+                }
+            ) { Text("PREV", maxLines = 1) }
+            TextButton(
+                modifier = Modifier.weight(1f),
+                onClick = {
+                    musicEnabled = !musicEnabled
+                    preferences.edit().putBoolean("music_enabled", musicEnabled).apply()
+                }
+            ) { Text(if (musicEnabled) "PAUSE" else "PLAY", maxLines = 1) }
+            TextButton(
+                modifier = Modifier.weight(1f),
+                enabled = selectedTracks.isNotEmpty(),
+                onClick = {
+                    if (selectedTracks.isNotEmpty()) {
+                        trackIndex = (trackIndex + 1) % selectedTracks.size
+                    }
+                }
+            ) { Text("NEXT", maxLines = 1) }
+            TextButton(
+                modifier = Modifier.weight(1f),
+                onClick = { chooseSongs.launch(arrayOf("audio/mpeg", "audio/*")) }
+            ) { Text("CHOOSE", maxLines = 1) }
+        }
     }
 }
